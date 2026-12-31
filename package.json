@@ -1,0 +1,41 @@
+{
+  "name": "freeairport-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "免费机场 (FreeAirport) — 独立第三方中文知识门户：免费条件透明化、免费额度计算与订阅真实成本研究",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && tsc --noEmit",
+    "build": "astro build && npm run generate:search",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:e2e": "tsx scripts/test-e2e.ts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "validate:brands": "tsx scripts/validate-brands.ts",
+    "validate:links": "tsx scripts/validate-links.ts",
+    "validate:seo": "tsx scripts/validate-seo.ts",
+    "audit:content": "tsx scripts/audit-content.ts",
+    "audit:keywords": "tsx scripts/audit-keywords.ts",
+    "audit:internal-links": "tsx scripts/audit-internal-links.ts",
+    "audit:evidence": "tsx scripts/audit-evidence.ts",
+    "audit:accessibility": "tsx scripts/audit-accessibility.ts",
+    "generate:search": "pagefind --site dist --output-subdir pagefind",
+    "generate:reports": "tsx scripts/generate-reports.ts",
+    "growth:analyze": "tsx scripts/growth-analyze.ts"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.5",
+    "@astrojs/sitemap": "^3.3.1",
+    "astro": "^5.7.10",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.15.3",
+    "pagefind": "^1.3.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

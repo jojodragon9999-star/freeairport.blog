@@ -1,0 +1,703 @@
+{
+  "generatedAt": "2026-12-31",
+  "dataBasis": "candidate_editorial_no_gsc",
+  "totalClusters": 139,
+  "totalKeywords": 5088,
+  "clusters": [
+    {
+      "clusterId": "brand-kexinyun",
+      "targetUrl": "/brands/kexinyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-muguang-jiasu",
+      "targetUrl": "/brands/muguang-jiasu/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-weifeng-wangluo",
+      "targetUrl": "/brands/weifeng-wangluo/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-feimaoyun",
+      "targetUrl": "/brands/feimaoyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-dalaoyun",
+      "targetUrl": "/brands/dalaoyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-firefly",
+      "targetUrl": "/brands/firefly/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-wuyou-lianjie",
+      "targetUrl": "/brands/wuyou-lianjie/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-shanyue",
+      "targetUrl": "/brands/shanyue/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-lingmao-wangluo",
+      "targetUrl": "/brands/lingmao-wangluo/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-kuajieyun",
+      "targetUrl": "/brands/kuajieyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-weituyun",
+      "targetUrl": "/brands/weituyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-u1s1",
+      "targetUrl": "/brands/u1s1/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-guangsuyun",
+      "targetUrl": "/brands/guangsuyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-sogoyun",
+      "targetUrl": "/brands/sogoyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-xingdaomeng",
+      "targetUrl": "/brands/xingdaomeng/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-ermaoyun",
+      "targetUrl": "/brands/ermaoyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-yifanyun",
+      "targetUrl": "/brands/yifanyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-quanqiuyun",
+      "targetUrl": "/brands/quanqiuyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-yinxingren",
+      "targetUrl": "/brands/yinxingren/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-kuaili",
+      "targetUrl": "/brands/kuaili/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-liulianyun",
+      "targetUrl": "/brands/liulianyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-shandianshu",
+      "targetUrl": "/brands/shandianshu/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-huanqiuti",
+      "targetUrl": "/brands/huanqiuti/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-shenxing",
+      "targetUrl": "/brands/shenxing/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-yunjiexian",
+      "targetUrl": "/brands/yunjiexian/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-yuzhouyun",
+      "targetUrl": "/brands/yuzhouyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-feiv",
+      "targetUrl": "/brands/feiv/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-tiziyun",
+      "targetUrl": "/brands/tiziyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-lingdongyun",
+      "targetUrl": "/brands/lingdongyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-sujie",
+      "targetUrl": "/brands/sujie/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-guangnianti",
+      "targetUrl": "/brands/guangnianti/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-langwang",
+      "targetUrl": "/brands/langwang/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-bianyuan-jiedian",
+      "targetUrl": "/brands/bianyuan-jiedian/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "brand-jilianyun",
+      "targetUrl": "/brands/jilianyun/",
+      "keywordCount": 60
+    },
+    {
+      "clusterId": "free-airport-core",
+      "targetUrl": "/free-airport/",
+      "keywordCount": 156
+    },
+    {
+      "clusterId": "trial-and-expiration",
+      "targetUrl": "/free-airport/trial/",
+      "keywordCount": 108
+    },
+    {
+      "clusterId": "traffic-calculator-tools",
+      "targetUrl": "/tools/traffic-calculator/",
+      "keywordCount": 171
+    },
+    {
+      "clusterId": "cost-and-budget",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 114
+    },
+    {
+      "clusterId": "clients-compatibility",
+      "targetUrl": "/clients/",
+      "keywordCount": 140
+    },
+    {
+      "clusterId": "free-resources-software-ai",
+      "targetUrl": "/free-resources/",
+      "keywordCount": 144
+    },
+    {
+      "clusterId": "scenario-cluster-001",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-002",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-003",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-004",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-005",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-006",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-007",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-008",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-009",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-010",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-011",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-012",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-013",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-014",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-015",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-016",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-017",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-018",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-019",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-020",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-021",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-022",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-023",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-024",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-025",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-026",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-027",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-028",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-029",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-030",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-031",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-032",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-033",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-034",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-035",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-036",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-037",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-038",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-039",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-040",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-041",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-042",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-043",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-044",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-045",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-046",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-047",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-048",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-049",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-050",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-051",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-052",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-053",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-054",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-055",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-056",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-057",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-058",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-059",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-060",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-061",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-062",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-063",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-064",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-065",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-066",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-067",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-068",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-069",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-070",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-071",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-072",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-073",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-074",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-075",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-076",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-077",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-078",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-079",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-080",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-081",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-082",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-083",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-084",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-085",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-086",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-087",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-088",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-089",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-090",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-091",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-092",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-093",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-094",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-095",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-096",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-097",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-098",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    },
+    {
+      "clusterId": "scenario-cluster-099",
+      "targetUrl": "/budget-airport/",
+      "keywordCount": 40
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Editorial Typography & Hierarchy
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.55em;
+  color: var(--color-ink);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+}
+
+h3 {
+  font-size: clamp(1.18rem, 1.6vw, 1.38rem);
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 1.15em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-text);
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--color-primary);
+  display: inline-block;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.section-lead {
+  color: var(--color-secondary);
+  font-size: 1.05rem;
+  max-width: 68ch;
+  margin: 0;
+}
+
+.meta-text {
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.num-highlight {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}

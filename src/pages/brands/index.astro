@@ -1,0 +1,233 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AffiliateLink from '@components/disclosure/AffiliateLink.astro';
+import brandsData from '@data/brands/brands.json';
+import { calculateTransparencyScore } from '@lib/calculators/index';
+import type { Brand } from '@lib/validation/schemas';
+import { SITE_CONFIG } from '@data/site';
+
+const brands = (brandsData as Brand[]).sort((a, b) => a.displayPriority - b.displayPriority);
+const totalBrands = brands.length;
+const detailedCount = brands.filter((b) => b.plans.length > 0).length;
+
+const enriched = brands.map((b) => ({
+  ...b,
+  transparency: calculateTransparencyScore(b),
+  cardSummary:
+    b.slug === 'kexinyun'
+      ? '年费小礼包 96 元/年（每月 60GB，折合 8 元/月），另含月付 25–200 元及 50 元 50GB 不限时包；支持支付宝、微信与 USDT（资料声明）。'
+      : b.businessGroup === 'tier1_featured'
+        ? '第一展示组重点收录品牌。支持直达官方注册页查看实时套餐与节点，点击“查看完整档案”核对来源与透明度记录。'
+        : '付费代理订阅收录品牌。支持直达官方注册页核对实时价格、流量额度与重置规则，完整披露说明见独立品牌档案。',
+}));
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `全部 ${totalBrands} 家机场品牌数据库`,
+    url: `${SITE_CONFIG.origin}/brands/`,
+    inLanguage: 'zh-CN',
+  },
+];
+---
+
+<BaseLayout
+  title={`机场品牌数据库（${totalBrands}家）｜套餐、注册入口与客观对比 - 免费机场`}
+  description={`查询全部 ${totalBrands} 家已收录机场品牌的注册入口、套餐明细与对比工具，支持实时搜索、分组筛选与勾选并排对比。`}
+  canonicalPath="/brands/"
+  schemas={schemas}
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">机场品牌数据库</span>
+    </nav>
+
+    <header class="section-header" style="margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">34-Brand Factual Registry</div>
+        <h1>机场品牌数据库（已收录 {totalBrands} 家）</h1>
+        <p class="section-lead">
+          以下顺序为本站商业展示配置，<strong>不代表综合性能排名</strong>。每家品牌均提供直达注册入口与独立档案；你可以直接勾选 2–4 家品牌发起并排对比。
+        </p>
+      </div>
+      <a href="/tools/plan-comparison/" class="btn btn-primary btn-sm">套餐并排比较器 →</a>
+    </header>
+
+    <div class="disclosure-banner">
+      <strong>透明度说明：</strong>{SITE_CONFIG.affiliateDisclosure} 各品牌详细字段完整度与来源记录均保留于对应独立档案页内。
+    </div>
+
+    <!-- 实时搜索与筛选 -->
+    <div class="ticket-card" style="margin-bottom:24px;padding:18px 22px;">
+      <div class="grid-3">
+        <div class="field-group">
+          <label class="field-label" for="brand-search">搜索品牌名称或别名</label>
+          <input id="brand-search" type="search" class="field-input" placeholder="如：可信云、暮光、Firefly、U1S1..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="brand-group">展示分组筛选</label>
+          <select id="brand-group" class="field-select">
+            <option value="all">全部 {totalBrands} 家品牌</option>
+            <option value="primary_featured">主推重点档案（可信云）</option>
+            <option value="tier1_featured">第一展示组（暮光/微风/飞猫/大佬）</option>
+            <option value="catalog_standard">其余收录品牌（06–34）</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="brand-status">资料状态筛选</label>
+          <select id="brand-status" class="field-select">
+            <option value="all">全部状态</option>
+            <option value="has_plans">已有详细套餐明细（{detailedCount}）</option>
+            <option value="missing_plans">基础品牌档案（{totalBrands - detailedCount}）</option>
+          </select>
+        </div>
+      </div>
+      <div id="brand-filter-count" class="meta-text" style="margin-top:12px;">
+        当前显示 {totalBrands} / {totalBrands} 家品牌
+      </div>
+    </div>
+
+    <div class="grid-3" id="brand-grid">
+      {enriched.map((b) => (
+        <article
+          class="ticket-card"
+          data-brand-card
+          data-name={`${b.name} ${b.aliases.join(' ')} ${b.slug}`.toLowerCase()}
+          data-group={b.businessGroup}
+          data-has-plans={b.plans.length > 0 ? 'yes' : 'no'}
+          style={b.slug === 'kexinyun' ? 'border-color:var(--color-primary);border-width:2px;' : undefined}
+        >
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class={`brand-avatar ${b.slug === 'kexinyun' ? 'brand-avatar-orange' : ''}`} aria-hidden="true">
+                {b.name.slice(0, 2)}
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.15rem;">
+                  <a href={`/brands/${b.slug}/`} style="color:var(--color-ink);text-decoration:none;">
+                    {String(b.displayPriority).padStart(2, '0')} {b.name}
+                  </a>
+                </h2>
+                <span class="meta-text" style="font-size:0.78rem;">付费订阅服务</span>
+              </div>
+            </div>
+            {b.plans.length > 0 ? (
+              <span class="badge badge-primary">{b.plans.length} 档套餐</span>
+            ) : b.businessGroup === 'tier1_featured' ? (
+              <span class="badge badge-success">第一展示组</span>
+            ) : (
+              <span class="badge badge-neutral">已收录</span>
+            )}
+          </div>
+
+          <p class="meta-text" style="font-size:0.88rem;min-height:56px;">
+            {b.cardSummary}
+          </p>
+
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <AffiliateLink
+              href={b.affiliateUrl}
+              brandName={b.name}
+              label={`前往 ${b.name} 注册`}
+              className="btn btn-primary btn-sm"
+              showInlineDisclosure={false}
+            />
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;color:var(--color-secondary);cursor:pointer;">
+              <input type="checkbox" value={b.slug} data-compare-brand={b.name} />
+              <span>加入对比</span>
+            </label>
+          </div>
+
+          <div class="ticket-stub">
+            <span class="meta-text" style="font-size:0.76rem;">含推广链接 · 复核 {b.lastReviewedAt}</span>
+            <a href={`/brands/${b.slug}/`} style="font-weight:700;font-size:0.88rem;">查看完整档案 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- 底部勾选对比浮动栏 -->
+  <div
+    id="brand-compare-bar"
+    style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:110;display:none;background:var(--color-navy);color:#fff;padding:12px 20px;border-radius:14px;box-shadow:var(--shadow-navy);border:1px solid rgba(255,255,255,0.16);align-items:center;gap:16px;flex-wrap:wrap;max-width:calc(100vw - 32px);"
+    role="region"
+    aria-label="品牌对比选择栏"
+  >
+    <span id="compare-bar-text" style="font-size:0.9rem;font-weight:600;">已选择 0 / 4 个品牌</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a id="compare-go-btn" href="/tools/plan-comparison/" class="btn btn-primary btn-sm">一键并排对比 →</a>
+      <button type="button" id="compare-clear-btn" class="btn btn-secondary btn-sm" style="background:transparent;color:#CBD5E1;border-color:rgba(255,255,255,0.25);">清空</button>
+    </div>
+  </div>
+
+  <script>
+    const searchEl = document.getElementById('brand-search') as HTMLInputElement | null;
+    const groupEl = document.getElementById('brand-group') as HTMLSelectElement | null;
+    const statusEl = document.getElementById('brand-status') as HTMLSelectElement | null;
+    const countEl = document.getElementById('brand-filter-count');
+    const cards = Array.from(document.querySelectorAll('[data-brand-card]')) as HTMLElement[];
+
+    function applyFilter() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const grp = groupEl?.value || 'all';
+      const st = statusEl?.value || 'all';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const group = card.dataset.group || '';
+        const hasPlans = card.dataset.hasPlans === 'yes';
+
+        const matchQ = !q || name.includes(q);
+        const matchG = grp === 'all' || group === grp;
+        const matchS =
+          st === 'all' || (st === 'has_plans' && hasPlans) || (st === 'missing_plans' && !hasPlans);
+
+        const show = matchQ && matchG && matchS;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = `当前显示 ${visible} / ${cards.length} 家品牌`;
+    }
+
+    searchEl?.addEventListener('input', applyFilter);
+    groupEl?.addEventListener('change', applyFilter);
+    statusEl?.addEventListener('change', applyFilter);
+
+    // Sticky brand compare bar
+    const compareCbs = Array.from(document.querySelectorAll('[data-compare-brand]')) as HTMLInputElement[];
+    const compareBar = document.getElementById('brand-compare-bar');
+    const compareText = document.getElementById('compare-bar-text');
+    const compareGoBtn = document.getElementById('compare-go-btn') as HTMLAnchorElement | null;
+    const compareClearBtn = document.getElementById('compare-clear-btn');
+
+    function updateCompareBar() {
+      const selected = compareCbs.filter((cb) => cb.checked);
+      if (selected.length > 4) {
+        selected[selected.length - 1].checked = false;
+        return updateCompareBar();
+      }
+      if (!compareBar || !compareText || !compareGoBtn) return;
+      if (selected.length === 0) {
+        compareBar.style.display = 'none';
+        return;
+      }
+      compareBar.style.display = 'flex';
+      const names = selected.map((c) => c.dataset.compareBrand).join('、');
+      compareText.textContent = `已选 ${selected.length}/4 个品牌：${names}`;
+      const slugs = selected.map((c) => encodeURIComponent(c.value)).join(',');
+      compareGoBtn.href = `/tools/plan-comparison/?brands=${slugs}`;
+    }
+
+    compareCbs.forEach((cb) => cb.addEventListener('change', updateCompareBar));
+    compareClearBtn?.addEventListener('click', () => {
+      compareCbs.forEach((cb) => {
+        cb.checked = false;
+      });
+      updateCompareBar();
+    });
+  </script>
+</BaseLayout>

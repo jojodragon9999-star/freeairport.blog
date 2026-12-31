@@ -1,0 +1,125 @@
+---
+export interface BarDatum {
+  label: string;
+  value: number;
+  displayValue: string;
+  subLabel?: string;
+  color?: 'accent' | 'blue' | 'green' | 'amber';
+}
+
+interface Props {
+  title: string;
+  unit: string;
+  dataTag: '计算结果' | '品牌声明' | '情景演示' | '字段统计';
+  source: string;
+  sampleSize: string;
+  date: string;
+  formulaNote: string;
+  limitation: string;
+  data: BarDatum[];
+}
+
+const { title, unit, dataTag, source, sampleSize, date, formulaNote, limitation, data } = Astro.props;
+const maxVal = Math.max(...data.map((d) => d.value), 1);
+
+const colorMap = {
+  accent: '#FF6A28',
+  blue: '#60A5FA',
+  green: '#34D399',
+  amber: '#FBBF24',
+};
+---
+
+<section class="observatory-panel" aria-label={title}>
+  <div class="observatory-header">
+    <div>
+      <h3 class="observatory-title">{title}</h3>
+      <div class="observatory-meta">
+        <span>单位：{unit}</span>
+        <span>样本：{sampleSize}</span>
+        <span>日期：{date}</span>
+      </div>
+    </div>
+    <span class="badge badge-primary" style="background:rgba(255,106,40,0.16);color:#FFB496;border-color:rgba(255,106,40,0.4);">
+      {dataTag}
+    </span>
+  </div>
+
+  <div class="observatory-body">
+    <svg
+      viewBox={`0 0 680 ${Math.max(180, data.length * 46 + 24)}`}
+      width="680"
+      height={Math.max(180, data.length * 46 + 24)}
+      role="img"
+      aria-label={`${title}柱状图`}
+      style="width:100%;height:auto;"
+    >
+      {[0.25, 0.5, 0.75, 1].map((ratio) => {
+        const x = 185 + ratio * 370;
+        return (
+          <line
+            x1={x}
+            y1="8"
+            x2={x}
+            y2={data.length * 46 + 8}
+            stroke="#26354D"
+            stroke-width="1"
+            stroke-dasharray="4 4"
+          />
+        );
+      })}
+      {data.map((item, idx) => {
+        const y = 16 + idx * 46;
+        const barW = Math.max(8, (item.value / maxVal) * 370);
+        const fill = colorMap[item.color || 'accent'];
+        return (
+          <g>
+            <text x="8" y={y + 18} fill="#F3F6FC" font-size="13" font-weight="600" font-family="system-ui, sans-serif">
+              {item.label}
+            </text>
+            {item.subLabel && (
+              <text x="8" y={y + 34} fill="#9BA8BD" font-size="10.5" font-family="monospace">
+                {item.subLabel}
+              </text>
+            )}
+            <rect x="185" y={y + 4} width="370" height="22" rx="4" fill="#101827" />
+            <rect x="185" y={y + 4} width={barW} height="22" rx="4" fill={fill} />
+            <text x={193 + barW} y={y + 20} fill="#F3F6FC" font-size="12.5" font-weight="700" font-family="monospace">
+              {item.displayValue}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+
+    <div class="observatory-footnote">
+      <div><strong>来源：</strong>{source}</div>
+      <div><strong>算法口径：</strong>{formulaNote}</div>
+      <div><strong>局限说明：</strong>{limitation}</div>
+    </div>
+
+    <details class="observatory-table-toggle">
+      <summary>展开无障碍 HTML 数据表（{data.length} 条记录）</summary>
+      <div class="table-wrap" style="border-color:var(--chart-border);">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>数值（{unit}）</th>
+              <th>补充说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item) => (
+              <tr>
+                <td>{item.label}</td>
+                <td class="tabular">{item.displayValue}</td>
+                <td>{item.subLabel || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>

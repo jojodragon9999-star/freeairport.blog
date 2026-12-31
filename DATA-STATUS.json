@@ -1,0 +1,16 @@
+{
+  "auditDate": "2026-12-31",
+  "workspaceState": "greenfield_empty_before_phase00",
+  "totalSourcesExpected": 10,
+  "sourcesAvailable": 2,
+  "sourcesMissingLocalFile": 8,
+  "brandsTotal": 34,
+  "brandsWithVerifiedAffiliateUrl": 34,
+  "brandsWithDetailedPlans": 1,
+  "brandsPendingPlanSource": 33,
+  "verifiedFreeAirportServices": 0,
+  "verifiedFreeSoftwareAndPublicResources": 24,
+  "openConflicts": 4,
+  "blockingIssues": [],
+  "notes": "缺失的外部TXT资料不阻塞独立架构、工具、研究框架、可信云专题与34家品牌基础档案落地；所有未提供字段均严格设为null并标注missing_source或pending_verification。"
+}

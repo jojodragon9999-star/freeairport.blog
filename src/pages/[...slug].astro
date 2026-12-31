@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.canonicalSlug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { data } = entry;
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  ...(data.parentLabel && data.parentHref ? [{ label: data.parentLabel, href: data.parentHref }] : []),
+  { label: data.h1 },
+];
+---
+
+<ArticleLayout
+  title={data.title}
+  description={data.description}
+  h1={data.h1}
+  eyebrow={data.eyebrow}
+  directAnswer={data.directAnswer}
+  contentLevel={data.contentLevel}
+  updatedAt={data.updatedAt}
+  sourceSummary={data.sourceSummary}
+  showAffiliateNotice={data.showAffiliateNotice}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  canonicalPath={`/${data.canonicalSlug}/`}
+>
+  <Content />
+</ArticleLayout>

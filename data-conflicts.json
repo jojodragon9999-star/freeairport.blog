@@ -1,0 +1,49 @@
+{
+  "updatedAt": "2026-12-31",
+  "conflicts": [
+    {
+      "conflictId": "CONF-001",
+      "entityType": "brand",
+      "entityId": "kexinyun",
+      "field": "regions_node_count",
+      "claimA": "资料概述称节点数量为 60+",
+      "claimB": "资料列举地区明细合计 57 个（香港20、台湾5、日本10、新加坡10、美国10、马来西亚2）",
+      "sourceIds": ["SRC-002"],
+      "resolutionPolicy": "双轨保留：地区明细仅展示已列举的57个，另行标注资料概述60+，不擅自补齐差额。",
+      "status": "open_pending_verification"
+    },
+    {
+      "conflictId": "CONF-002",
+      "entityType": "brand",
+      "entityId": "kexinyun",
+      "field": "protocols",
+      "claimA": "部分资料未明确标注传输协议",
+      "claimB": "部分资料记录包含 VLESS 协议",
+      "sourceIds": ["SRC-002"],
+      "resolutionPolicy": "标注协议记录存在差异，不将全部套餐统一标为已验证支持 VLESS，需按套餐实际订阅信息核实。",
+      "status": "open_pending_verification"
+    },
+    {
+      "conflictId": "CONF-003",
+      "entityType": "brand",
+      "entityId": "kexinyun",
+      "field": "line_architecture",
+      "claimA": "资料描述为全 IEPL 专线",
+      "claimB": "另有表述提及部分 IPLC 线路",
+      "sourceIds": ["SRC-002"],
+      "resolutionPolicy": "明确标注为品牌声明且存在 IEPL/部分IPLC 两种表述，未做本站独立路由实测。",
+      "status": "open_pending_verification"
+    },
+    {
+      "conflictId": "CONF-004",
+      "entityType": "offer",
+      "entityId": "kexinyun-kexin888",
+      "field": "coupon_terms",
+      "claimA": "资料提供优惠码 kexin888",
+      "claimB": "缺少实时有效期、具体折扣比例与适用套餐范围；且轻量不限时包声明不参与优惠活动",
+      "sourceIds": ["SRC-002"],
+      "resolutionPolicy": "展示优惠码并明确标为待核验，严禁自行推算折后价或承诺有效。",
+      "status": "open_pending_verification"
+    }
+  ]
+}

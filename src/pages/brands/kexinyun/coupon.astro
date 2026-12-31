@@ -1,0 +1,76 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import AffiliateLink from '@components/disclosure/AffiliateLink.astro';
+import brandsData from '@data/brands/brands.json';
+import offersData from '@data/offers/offers.json';
+import type { Brand } from '@lib/validation/schemas';
+
+const kexinyun = (brandsData as Brand[]).find((b) => b.slug === 'kexinyun')!;
+const offer = offersData[0];
+
+const headings = [
+  { depth: 2, slug: 'coupon-card', text: '一、优惠码记录与一键复制' },
+  { depth: 2, slug: 'verification-rules', text: '二、为什么不显示“折后价”？' },
+  { depth: 2, slug: 'exclusions', text: '三、已知不适用范围' },
+];
+---
+
+<ArticleLayout
+  title="可信云优惠码 kexin888｜适用范围与实时核验状态 - 免费机场"
+  description="查询可信云优惠码 kexin888 的当前核验状态、已知不适用套餐（轻量不限时包不参与优惠）及结账核对步骤。"
+  h1="可信云优惠码 kexin888 与适用范围核验"
+  eyebrow="可信云专项 · 优惠核验"
+  directAnswer="本轮资料记录的可信云优惠码为 kexin888，当前核验状态为“待核验”（缺少实时折扣比例、截止日期与适用周期套餐清单）；资料明确指出“轻量不限时包（50元/50GB）不参与优惠活动”。本站严禁自行推算优惠金额。"
+  contentLevel="C"
+  showAffiliateNotice={true}
+  headings={headings}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '机场品牌库', href: '/brands/' },
+    { label: '可信云', href: '/brands/kexinyun/' },
+    { label: '优惠码核验' },
+  ]}
+>
+  <h2 id="coupon-card">一、优惠码记录与一键复制</h2>
+  <div class="ticket-card ticket-card-perforated" style="margin-block:18px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <span class="badge badge-warning">状态：待核验（Pending Verification）</span>
+        <div class="mono" style="font-size:1.8rem;font-weight:800;margin-top:8px;color:var(--color-ink);" id="coupon-code-text">
+          {offer.code}
+        </div>
+        <div class="meta-text">最后核对日期：{offer.lastCheckedAt} · 来源：{offer.sourceId}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <button type="button" class="btn btn-navy btn-sm" id="copy-coupon-btn">复制优惠码</button>
+        <AffiliateLink href={kexinyun.affiliateUrl} brandName={kexinyun.name} label="前往可信云结账页验证" />
+      </div>
+    </div>
+    <p id="copy-feedback" class="meta-text" aria-live="polite" style="margin:10px 0 0;"></p>
+  </div>
+
+  <h2 id="verification-rules">二、为什么不显示“折后价”？</h2>
+  <p>
+    依照本站编辑与事实核验规范，在未获得官方明确折扣比例与截止日期前，绝不自行推算或虚构折后价格，也不使用“限时立减”“倒计时抢购”等误导性文案。请在官方结账页输入 <code>kexin888</code> 后，以页面实时计算的最终应付金额为准。
+  </p>
+
+  <h2 id="exclusions">三、已知不适用范围</h2>
+  <ul>
+    <li><strong>轻量不限时包（50元一次性 / 50GB）</strong>：提供资料明确标注“不参与优惠活动”。</li>
+    <li><strong>周期套餐（年费小礼包与月付 Basic–Ultimate）</strong>：是否适用及折扣比例需在下单界面实时核验。</li>
+  </ul>
+
+  <script>
+    const btn = document.getElementById('copy-coupon-btn');
+    const code = document.getElementById('coupon-code-text')?.textContent?.trim() || 'kexin888';
+    const fb = document.getElementById('copy-feedback');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        if (fb) fb.textContent = `已复制优惠码 ${code}，请在结账页核实实时折扣与有效性。`;
+      } catch {
+        if (fb) fb.textContent = `请手动复制优惠码：${code}`;
+      }
+    });
+  </script>
+</ArticleLayout>

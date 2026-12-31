@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-31",
+  "summary": {
+    "brandsTotal": 34,
+    "brandsWithBrandClaimPlans": 1,
+    "brandsMissingSource": 33,
+    "plansTotal": 6,
+    "freeRightsTotal": 12,
+    "verifiedFreeAirports": 0,
+    "fabricatedSpeedTests": 0,
+    "fabricatedPriceHistoryCurves": 0
+  },
+  "policies": [
+    "品牌资料声明一律标记 brand_claim，不转换为本站实测结论",
+    "缺少证据字段统一设 null 与 missing_source / pending_verification",
+    "无历史多期样本时自动隐藏价格趋势图，无实测环境时仅展示研究方法"
+  ]
+}

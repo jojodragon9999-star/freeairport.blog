@@ -1,0 +1,55 @@
+# FreeAirport (freeairport.blog) Apache 静态部署 .htaccess 示例
+# 所有模块均以 <IfModule> 包裹，避免因服务器未启用对应模块引发 HTTP 500。
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# 禁止目录列表
+Options -Indexes
+
+# 阻止访问可能误放的隐藏文件或私有目录
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# HTTPS 与规范域名跳转（仅在正式生产域名 freeairport.blog 上线且配置有效 SSL 证书后取消注释）
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on [OR]
+#   RewriteCond %{HTTP_HOST} !^freeairport\.blog$ [NC]
+#   RewriteRule ^(.*)$ https://freeairport.blog/$1 [R=301,L]
+# </IfModule>
+
+# MIME 类型保障
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg .svgz
+  AddType application/javascript .js .mjs
+  AddType application/wasm .wasm
+  AddType text/css .css
+</IfModule>
+
+# Gzip 压缩（若服务器启用 mod_deflate）
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# 静态资源缓存策略（若服务器启用 mod_expires）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType application/wasm "access plus 1 month"
+</IfModule>
+
+# 安全响应头（若服务器启用 mod_headers）
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  # 私有审核/预发布环境如需禁止索引，可临时启用下一行：
+  # Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

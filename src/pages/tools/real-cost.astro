@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="订阅真实成本计算器｜月均折算与有效单位流量成本计算 - 免费机场"
+  description="计算任意订阅套餐的月均成本、名义单位流量成本与实际消耗单价，严格区分一次性流量包与周期套餐。"
+  canonicalPath="/tools/real-cost/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">订阅真实成本计算器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 03 · 订阅成本核对</div>
+    <h1>订阅真实成本计算器</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      拆解“月均成本 = 实际支付 / 覆盖月份”“名义单价 = 月均成本 / 月额度”“实际单价 = 周期总费 / 实际用量”。
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="ticket-card" id="rc-form" novalidate>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="rc-cycle">套餐计费类型</label>
+          <select id="rc-cycle" class="field-select">
+            <option value="annual">年付 / 多月周期订阅</option>
+            <option value="monthly">月付订阅</option>
+            <option value="one_time">一次性不限时流量包</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="rc-price">实际支付金额（元）</label>
+          <input id="rc-price" type="number" step="0.1" min="0" value="96" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:14px;" id="rc-months-wrap">
+          <label class="field-label" for="rc-months">覆盖月份</label>
+          <input id="rc-months" type="number" step="1" min="1" value="12" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="rc-quota" id="rc-quota-label">每月提供流量（GB）</label>
+          <input id="rc-quota" type="number" step="1" min="1" value="60" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:18px;">
+          <label class="field-label" for="rc-used">该周期实际消耗总流量（GB，选填）</label>
+          <input id="rc-used" type="number" step="1" min="0" placeholder="例如：360 或留空" class="field-input" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="rc-p1">可信云年付 96元/60GB</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="rc-p2">可信云月付 25元/150GB</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="rc-p3">可信云一次性 50元/50GB</button>
+        </div>
+        <div id="rc-err" class="field-error" style="margin-top:10px;" role="alert"></div>
+      </form>
+
+      <div class="observatory-panel" style="margin:0;">
+        <div class="observatory-header">
+          <h2 class="observatory-title">标准化成本结果</h2>
+        </div>
+        <div class="observatory-body" aria-live="polite">
+          <div style="margin-bottom:14px;">
+            <div class="meta-text" style="color:var(--chart-muted);">折合月均成本</div>
+            <div id="rc-out-avg" class="num-highlight" style="font-size:1.9rem;color:var(--chart-accent);">8.00 元/月</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div class="meta-text" style="color:var(--chart-muted);">名义单位流量成本</div>
+            <div id="rc-out-nom" class="num-highlight" style="font-size:1.6rem;color:var(--chart-green);">0.1333 元/GB</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div class="meta-text" style="color:var(--chart-muted);">实际单位流量成本</div>
+            <div id="rc-out-act" class="num-highlight" style="font-size:1.4rem;color:var(--chart-blue);">未填写实际用量</div>
+          </div>
+          <p id="rc-warn" class="observatory-footnote" style="margin:0;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { calculateRealCost } from '@lib/calculators/index';
+    const cycleEl = document.getElementById('rc-cycle') as HTMLSelectElement;
+    const priceEl = document.getElementById('rc-price') as HTMLInputElement;
+    const monthsEl = document.getElementById('rc-months') as HTMLInputElement;
+    const monthsWrap = document.getElementById('rc-months-wrap') as HTMLElement;
+    const quotaEl = document.getElementById('rc-quota') as HTMLInputElement;
+    const quotaLabel = document.getElementById('rc-quota-label')!;
+    const usedEl = document.getElementById('rc-used') as HTMLInputElement;
+    const errEl = document.getElementById('rc-err')!;
+    const avgEl = document.getElementById('rc-out-avg')!;
+    const nomEl = document.getElementById('rc-out-nom')!;
+    const actEl = document.getElementById('rc-out-act')!;
+    const warnEl = document.getElementById('rc-warn')!;
+
+    function run() {
+      const cycle = cycleEl.value as 'annual' | 'monthly' | 'one_time';
+      monthsWrap.style.display = cycle === 'one_time' ? 'none' : '';
+      quotaLabel.textContent = cycle === 'one_time' ? '一次性总流量额度（GB）' : '每月提供流量（GB）';
+
+      const res = calculateRealCost({
+        actualPriceCny: Number(priceEl.value),
+        billingCycle: cycle,
+        coverageMonths: cycle === 'one_time' ? null : Number(monthsEl.value),
+        monthlyQuotaGB: cycle === 'one_time' ? null : Number(quotaEl.value),
+        totalQuotaGB: cycle === 'one_time' ? Number(quotaEl.value) : null,
+        actualUsedGB: usedEl.value.trim() === '' ? null : Number(usedEl.value),
+      });
+
+      if (!res.valid) {
+        errEl.textContent = res.error || '输入无效';
+        return;
+      }
+      errEl.textContent = '';
+      avgEl.textContent = res.monthlyAverageCny !== null ? `${res.monthlyAverageCny.toFixed(2)} 元/月` : '不按月折算（一次性包）';
+      nomEl.textContent = res.nominalCostPerGB !== null ? `${res.nominalCostPerGB.toFixed(4)} 元/GB` : '—';
+      actEl.textContent = res.actualCostPerGB !== null ? `${res.actualCostPerGB.toFixed(4)} 元/GB` : '未填写或用量为 0';
+      warnEl.textContent = res.warningNote || '提示：若实际用量低于套餐额定流量，实际单价会显著高于名义单价。';
+    }
+
+    [cycleEl, priceEl, monthsEl, quotaEl, usedEl].forEach((el) => el.addEventListener('input', run));
+    document.getElementById('rc-p1')?.addEventListener('click', () => {
+      cycleEl.value = 'annual'; priceEl.value = '96'; monthsEl.value = '12'; quotaEl.value = '60'; usedEl.value = ''; run();
+    });
+    document.getElementById('rc-p2')?.addEventListener('click', () => {
+      cycleEl.value = 'monthly'; priceEl.value = '25'; monthsEl.value = '1'; quotaEl.value = '150'; usedEl.value = ''; run();
+    });
+    document.getElementById('rc-p3')?.addEventListener('click', () => {
+      cycleEl.value = 'one_time'; priceEl.value = '50'; quotaEl.value = '50'; usedEl.value = ''; run();
+    });
+    run();
+  </script>
+</BaseLayout>

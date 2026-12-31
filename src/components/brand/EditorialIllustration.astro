@@ -1,0 +1,75 @@
+---
+interface Props {
+  type: 'calendar' | 'stopwatch' | 'clipboard' | 'ruler' | '404';
+  size?: number;
+}
+const { type, size = 76 } = Astro.props;
+---
+
+{type === 'calendar' && (
+  <svg width={size} height={size} viewBox="0 0 88 88" fill="none" aria-hidden="true">
+    <rect x="10" y="18" width="68" height="58" rx="10" fill="#FFFDF9" stroke="#10192B" stroke-width="2.2" />
+    <path d="M10 28C10 22.477 14.477 18 20 18H68C73.523 18 78 22.477 78 28V36H10V28Z" fill="#FF500C" />
+    <rect x="24" y="10" width="6" height="16" rx="3" fill="#121C30" />
+    <rect x="58" y="10" width="6" height="16" rx="3" fill="#121C30" />
+    <line x1="18" y1="48" x2="70" y2="48" stroke="#E9DFD2" stroke-width="1.5" stroke-dasharray="4 3" />
+    <rect x="22" y="54" width="12" height="10" rx="2" fill="#FFF0E4" stroke="#FF500C" stroke-width="1.5" />
+    <rect x="38" y="54" width="12" height="10" rx="2" fill="#F5EFE4" />
+    <rect x="54" y="54" width="12" height="10" rx="2" fill="#F5EFE4" />
+    <text x="25" y="62" fill="#B83200" font-size="8" font-weight="800" font-family="monospace">30</text>
+  </svg>
+)}
+
+{type === 'stopwatch' && (
+  <svg width={size} height={size} viewBox="0 0 88 88" fill="none" aria-hidden="true">
+    <rect x="36" y="10" width="16" height="7" rx="3" fill="#121C30" />
+    <line x1="44" y1="17" x2="44" y2="23" stroke="#121C30" stroke-width="3" />
+    <line x1="63" y1="24" x2="69" y2="18" stroke="#FF500C" stroke-width="3" stroke-linecap="round" />
+    <circle cx="44" cy="50" r="28" fill="#FFFDF9" stroke="#10192B" stroke-width="2.4" />
+    <circle cx="44" cy="50" r="21" stroke="#E9DFD2" stroke-width="1.6" stroke-dasharray="3 3" />
+    <path d="M44 50V34" stroke="#FF500C" stroke-width="3" stroke-linecap="round" />
+    <path d="M44 50L56 56" stroke="#121C30" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="44" cy="50" r="3.5" fill="#FF500C" />
+  </svg>
+)}
+
+{type === 'clipboard' && (
+  <svg width={size} height={size} viewBox="0 0 88 88" fill="none" aria-hidden="true">
+    <rect x="16" y="16" width="56" height="62" rx="9" fill="#FFFDF9" stroke="#10192B" stroke-width="2.2" />
+    <rect x="30" y="10" width="28" height="12" rx="4" fill="#121C30" />
+    <path d="M26 36L31 41L39 33" stroke="#16794E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="44" y1="37" x2="62" y2="37" stroke="#10192B" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M26 51L31 56L39 48" stroke="#FF500C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="44" y1="52" x2="62" y2="52" stroke="#10192B" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="26" y1="66" x2="54" y2="66" stroke="#D6C7B2" stroke-width="2.2" stroke-dasharray="4 3" />
+  </svg>
+)}
+
+{type === 'ruler' && (
+  <svg width={size * 2.2} height={size} viewBox="0 0 220 90" fill="none" aria-hidden="true">
+    <rect x="8" y="20" width="204" height="50" rx="8" fill="#FFFDF9" stroke="#10192B" stroke-width="2.2" />
+    <rect x="8" y="20" width="204" height="10" rx="4" fill="#FF500C" />
+    {[24, 40, 56, 72, 88, 104, 120, 136, 152, 168, 184, 200].map((x, idx) => (
+      <line
+        x1={x}
+        y1="30"
+        x2={x}
+        y2={idx % 3 === 0 ? '50' : '42'}
+        stroke="#10192B"
+        stroke-width={idx % 3 === 0 ? '2' : '1.4'}
+      />
+    ))}
+    <text x="20" y="63" fill="#B83200" font-family="monospace" font-size="10" font-weight="700">1M</text>
+    <text x="94" y="63" fill="#586375" font-family="monospace" font-size="10" font-weight="700">6M</text>
+    <text x="176" y="63" fill="#10192B" font-family="monospace" font-size="10" font-weight="700">12M = 96¥</text>
+  </svg>
+)}
+
+{type === '404' && (
+  <svg width={size * 2} height={size * 1.3} viewBox="0 0 200 130" fill="none" aria-hidden="true">
+    <path d="M16 106 Q 68 86 98 62" stroke="#FF500C" stroke-width="2.5" stroke-dasharray="6 6" />
+    <path d="M96 60 L176 26 L138 92 L120 68 L96 60 Z" fill="#FF500C" />
+    <path d="M176 26 L120 68 L138 92 L176 26 Z" fill="#DB3D00" />
+    <text x="18" y="42" fill="#10192B" font-family="monospace" font-size="28" font-weight="800">404</text>
+  </svg>
+)}

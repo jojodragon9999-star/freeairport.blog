@@ -1,0 +1,285 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AffiliateLink from '@components/disclosure/AffiliateLink.astro';
+import ObservatoryBarChart from '@components/charts/ObservatoryBarChart.astro';
+import brandsData from '@data/brands/brands.json';
+import plansData from '@data/plans/plans.json';
+import { calculateRealCost, calculateTransparencyScore } from '@lib/calculators/index';
+import type { Brand, Plan } from '@lib/validation/schemas';
+import { SITE_CONFIG } from '@data/site';
+
+export function getStaticPaths() {
+  return (brandsData as Brand[]).map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const brandPlans = (plansData as Plan[]).filter((p) => p.brandSlug === brand.slug);
+const transparency = calculateTransparencyScore(brand);
+const isKexinyun = brand.slug === 'kexinyun';
+
+const kexinyunChartData = brandPlans.map((p) => {
+  const c = calculateRealCost({
+    actualPriceCny: p.actualPriceCny,
+    billingCycle: p.billingCycle === 'free' ? 'monthly' : p.billingCycle,
+    coverageMonths: p.coverageMonths,
+    monthlyQuotaGB: p.monthlyQuotaGB,
+    totalQuotaGB: p.totalQuotaGB,
+  });
+  return {
+    label: p.name,
+    value: c.nominalCostPerGB ?? 0,
+    displayValue: `${(c.nominalCostPerGB ?? 0).toFixed(4)} 元/GB`,
+    subLabel: p.billingCycle === 'one_time' ? `一次性 ${p.actualPriceCny}元/${p.totalQuotaGB}GB` : `实付 ${p.actualPriceCny}元 · ${p.monthlyQuotaGB}GB/月`,
+    color: p.billingCycle === 'one_time' ? ('amber' as const) : p.billingCycle === 'annual' ? ('green' as const) : ('accent' as const),
+  };
+});
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Brand',
+    name: brand.name,
+    alternateName: brand.aliases,
+    url: `${SITE_CONFIG.origin}/brands/${brand.slug}/`,
+    description: brand.description,
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.name}档案｜套餐价格、使用限制与核验状态 - 免费机场`}
+  description={`${brand.name}独立档案：核对${brand.name}的计费周期、套餐价格、使用限制、资料来源、冲突项与推广披露。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  schemas={schemas}
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span>
+      <a href="/brands/">机场品牌库</a><span>/</span>
+      <span aria-current="page">{brand.name}</span>
+    </nav>
+
+    <!-- 品牌抬头票据卡 -->
+    <section class="ticket-card ticket-card-perforated" style="margin-bottom:28px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class={`brand-avatar ${isKexinyun ? 'brand-avatar-orange' : ''}`} style="width:56px;height:56px;font-size:1.2rem;" aria-hidden="true">
+            {brand.name.slice(0, 2)}
+          </div>
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <h1 style="margin:0;font-size:clamp(1.7rem,3vw,2.4rem);">{brand.name}</h1>
+              <span class="badge badge-neutral">付费服务（非永久免费）</span>
+              {isKexinyun && <span class="badge badge-primary">本站重点推荐</span>}
+              <span class="badge badge-neutral">信息透明度 {transparency.percent}%</span>
+            </div>
+            <p class="meta-text" style="margin:6px 0 0;">
+              品牌编号：{brand.id} · 别名：{brand.aliases.join(' / ')} · 识别徽标说明：本站原创文字徽标（非第三方官方 Logo）
+            </p>
+          </div>
+        </div>
+
+        <AffiliateLink href={brand.affiliateUrl} brandName={brand.name} />
+      </div>
+
+      <p style="margin-top:18px;margin-bottom:0;">{brand.description}</p>
+
+      {isKexinyun && (
+        <div class="ticket-stub">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="/brands/kexinyun/plans/" class="btn btn-navy btn-sm">查看全部 6 档套餐明细</a>
+            <a href="/brands/kexinyun/coupon/" class="btn btn-secondary btn-sm">优惠码 kexin888 核验页</a>
+            <a href="/tools/real-cost/" class="btn btn-secondary btn-sm">用成本计算器自行演算</a>
+          </div>
+          <span class="meta-text">最近复核：{brand.lastReviewedAt}</span>
+        </div>
+      )}
+    </section>
+
+    <div class="disclosure-banner">
+      <strong>事实性质与推广披露：</strong>{SITE_CONFIG.affiliateDisclosure} 页面中标注“资料声明”的内容来自提供资料，<strong>不代表本站已完成独立测速或长期稳定性实测</strong>。
+    </div>
+
+    <!-- 核心资料对照表 -->
+    <section style="margin-block:28px;">
+      <h2>核心资料与核验状态</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th style="width:220px;">服务属性</th>
+              <td>付费订阅服务（禁止归类为永久免费机场）</td>
+            </tr>
+            <tr>
+              <th>运营年份</th>
+              <td>{brand.launchYear ? `${brand.launchYear} 年（资料声明）` : '暂无公开核验来源（null）'}</td>
+            </tr>
+            <tr>
+              <th>计费周期</th>
+              <td>{brand.billingCycles.length ? brand.billingCycles.join(' / ') : '待补充原文资料'}</td>
+            </tr>
+            <tr>
+              <th>流量与刷新规则</th>
+              <td>{brand.resetPolicy || '待补充原文资料'}</td>
+            </tr>
+            <tr>
+              <th>支付方式</th>
+              <td>{brand.paymentMethods.length ? `${brand.paymentMethods.join('、')}（资料声明）` : '待补充原文资料'}</td>
+            </tr>
+            <tr>
+              <th>设备与倍率描述</th>
+              <td>
+                {brand.deviceLimit ? `${brand.deviceLimit}；流量倍率：${brand.trafficMultiplier || '未明确'}` : '待补充原文资料'}
+              </td>
+            </tr>
+            <tr>
+              <th>线路与峰值描述</th>
+              <td>
+                {brand.lineDescription
+                  ? `${brand.lineDescription}；单节点峰值：${brand.peakSpeedClaim || '未明确'}`
+                  : '待补充原文资料'}
+              </td>
+            </tr>
+            <tr>
+              <th>传输协议记录</th>
+              <td>{brand.protocols.length ? brand.protocols.join('；') : '待补充原文资料'}</td>
+            </tr>
+            <tr>
+              <th>客户端支持</th>
+              <td>{brand.clientSupport.length ? brand.clientSupport.join('；') : '待按协议核实（可参阅本站客户端知识中心）'}</td>
+            </tr>
+            <tr>
+              <th>信息来源与核验级别</th>
+              <td>来源编号：{brand.sourceIds.join(', ')} · 证据级别：<code>{brand.evidenceLevel}</code> · 复核日期：{brand.lastReviewedAt}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {/* 可信云专属：6档套餐、地区分布、冲突披露与图表 */}
+    {isKexinyun && (
+      <>
+        <section style="margin-block:32px;">
+          <h2>可信云 6 档套餐价格与单位成本（资料声明口径）</h2>
+          <p class="meta-text">
+            特别提示：年费小礼包为<strong>一次支付 96 元/年，每月 60GB（折合月均 8 元/月）</strong>，并非 8 元月付或全年合计 60GB；轻量不限时包为 <strong>50 元一次性总计 50GB</strong>，不按月刷新，且资料明确不参与优惠活动。
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>实际支付</th>
+                  <th>付款周期</th>
+                  <th>流量额度</th>
+                  <th>折合月均</th>
+                  <th>名义单价（元/GB）</th>
+                  <th>刷新与备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brandPlans.map((p) => {
+                  const c = calculateRealCost({
+                    actualPriceCny: p.actualPriceCny,
+                    billingCycle: p.billingCycle === 'free' ? 'monthly' : p.billingCycle,
+                    coverageMonths: p.coverageMonths,
+                    monthlyQuotaGB: p.monthlyQuotaGB,
+                    totalQuotaGB: p.totalQuotaGB,
+                  });
+                  return (
+                    <tr>
+                      <td><strong>{p.name}</strong></td>
+                      <td class="tabular"><strong>{p.actualPriceCny} 元</strong></td>
+                      <td>{p.billingCycle === 'annual' ? '年付（一次付清）' : p.billingCycle === 'one_time' ? '一次性不限时' : '月付'}</td>
+                      <td class="tabular">{p.billingCycle === 'one_time' ? `总计 ${p.totalQuotaGB}GB` : `${p.monthlyQuotaGB}GB / 月`}</td>
+                      <td class="tabular">{c.monthlyAverageCny !== null ? `${c.monthlyAverageCny.toFixed(2)} 元/月` : '不按月折算'}</td>
+                      <td class="tabular">{c.nominalCostPerGB !== null ? `${c.nominalCostPerGB.toFixed(4)} 元/GB` : '—'}</td>
+                      <td>{p.resetPolicy}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <ObservatoryBarChart
+            title="可信云 6 档套餐名义单位流量成本对照"
+            unit="元 / GB（十进制 GB 口径）"
+            dataTag="计算结果"
+            source="SRC-002 可信云资料声明 + SRC-CALC 标准化公式"
+            sampleSize="6 档已披露套餐"
+            date="2026-12-31"
+            formulaNote="周期套餐 = (实付 ÷ 覆盖月数) ÷ 每月GB；一次性包 = 实付 ÷ 总GB（1.5TB 按 1500GB 折算）。"
+            limitation="名义单价假设每月流量 100% 耗尽；若实际用量低于额度，真实单价将高于名义单价。"
+            data={kexinyunChartData}
+          />
+        </section>
+
+        <section style="margin-block:32px;">
+          <h2>地区节点明细与已知资料冲突披露</h2>
+          <div class="grid-2">
+            <div class="ticket-card">
+              <h3>已列举地区明细（合计 {brand.regions?.listedNodesSum} 个）</h3>
+              <p class="meta-text">
+                资料概述称“60+ 节点”，但列举地区明细合计 57 个。本站严格保留差额，不擅自补足未知地区：
+              </p>
+              <ul>
+                {brand.regions?.breakdown.map((r) => (
+                  <li class="tabular">{r.region}：<strong>{r.count}</strong> 个（资料声明）</li>
+                ))}
+              </ul>
+            </div>
+            <div class="ticket-card" style="border-left:4px solid var(--color-warning);">
+              <h3>开放中的 4 项冲突与待核验记录</h3>
+              <ul style="padding-left:18px;">
+                <li><strong>节点数量差异（CONF-001）</strong>：列举合计 57 个 vs 概述 60+。</li>
+                <li><strong>协议记录差异（CONF-002）</strong>：存在“未明确”与“VLESS”两种记录，待按套餐核实。</li>
+                <li><strong>线路表述差异（CONF-003）</strong>：存在“全 IEPL”与“部分 IPLC”两种表述，未经实测。</li>
+                <li><strong>优惠码核验（CONF-004）</strong>：<code>kexin888</code> 缺少实时折扣与截止日期，不自行推算折后价。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+
+    {!isKexinyun && (
+      <section class="ticket-card" style="margin-block:28px;border-left:4px solid var(--color-warning);">
+        <h2>资料局限与待核验说明</h2>
+        <p>
+          当前工作区仅包含 {brand.name} 的正式品牌名称、展示编号与授权推广链接映射，尚未导入该品牌的详细套餐价格表、流量重置规则、协议清单与地区明细。
+        </p>
+        <p style="margin-bottom:0;">
+          依据本站《事实优先与禁止编造原则》，我们不对缺失字段进行猜测或估算。如果你拥有该品牌的公开套餐截图或官方变更说明，欢迎通过<a href="/corrections/">纠错入口</a>或站长 Telegram（<code>{SITE_CONFIG.telegram}</code>）提交补充。
+        </p>
+      </section>
+    )}
+
+    <!-- 适用人群、不适用场景与相关工具 -->
+    <section class="grid-3" style="margin-top:28px;">
+      <div class="ticket-card">
+        <h3>适用前自查</h3>
+        <p class="meta-text">先用免费额度计算器估算自己的真实日均流量，再核对是否需要月付、年付或一次性不限时包。</p>
+        <a href="/tools/traffic-calculator/" style="font-weight:700;">估算我的流量需求 →</a>
+      </div>
+      <div class="ticket-card">
+        <h3>不适用场景</h3>
+        <p class="meta-text">若你的预算严格为 0 元，请勿购买任何付费订阅；可先阅读免费条件判断与开源免费软件指南。</p>
+        <a href="/free-airport/" style="font-weight:700;">阅读免费机场指南 →</a>
+      </div>
+      <div class="ticket-card">
+        <h3>客观对比工具</h3>
+        <p class="meta-text">将已核验套餐并排对照实付金额、月均折算、重置规则与单位流量成本。</p>
+        <a href="/tools/plan-comparison/" style="font-weight:700;">打开套餐比较器 →</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

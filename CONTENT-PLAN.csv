@@ -1,0 +1,48 @@
+canonicalUrl,title,contentLevel,targetCjkChars,primaryKeyword,status
+/about/,"关于免费机场（FreeAirport）",C,1200,"关于免费机场",published
+/ai-creation/comics/,"AI 漫剧制作流程与低预算方案",B,1200,"AI漫剧制作",published
+/ai-creation/short-drama/,"AI 短剧制作流程与预算控制指南",B,1200,"AI短剧制作教程",published
+/ai-creation/,"AI 短剧与 AI 漫剧合规原创制作全流程指南",A,2500,"AI短剧制作",published
+/ai-tools/,"免费 AI 工具额度、模型权益与使用成本指南",S+,10000,"免费AI工具",published_pending_10k_expansion
+/budget-airport/annual/,"年付机场套餐指南：看清一次支付总额与提前停用风险",B,1200,"机场年付",published
+/budget-airport/hidden-costs/,"订阅消费中的五大隐性成本与避坑核对",B,1200,"机场隐性成本",published
+/budget-airport/low-cost/,"低价机场与“一元机场”避坑指南",B,1200,"低价机场",published
+/budget-airport/monthly/,"月付机场套餐消费指南：什么时候选月付更划算？",B,1200,"机场月付",published
+/budget-airport/one-time/,"一次性不限时流量包指南：不限时等于无限流量吗？",B,1200,"不限时流量",published
+/budget-airport/,"低预算用户如何比较订阅方案",S+,10000,"便宜机场",published_pending_10k_expansion
+/compare/free-vs-paid/,"免费机场与付费机场的真实区别：使用条件、成本、流量、稳定性证据与决策",S++,12000,"免费机场和付费机场区别",published_pending_10k_expansion
+/compare/monthly-vs-annual/,"月付与年付成本差异：怎么算才不被“折合月均”误导？",A,2500,"月付与年付区别",published
+/compare/quota-vs-time/,"一次性流量与周期流量对比：按月刷新还是不限时更好？",A,2500,"一次性流量和周期流量区别",published
+/compare/,"消费方案对比中心",A,2500,"机场套餐对比",published
+/contact/,"联系站长",C,1200,"联系免费机场站长",published
+/corrections/,"内容纠错与资料补充入口",C,1200,"纠错入口",published
+/disclaimer/,"免责声明",C,1200,"免责声明",published
+/disclosure/,"商业与推广披露",C,1200,"推广披露",published
+/editorial-policy/,"编辑政策与内容质量标准",C,1200,"编辑政策",published
+/faq/,"常见问题直接答案（FAQ）",A,2500,"免费机场常见问题",published
+/free-airport/alternatives/,"免费机场替代方案：按真实流量与预算挑选付费套餐",A,2500,"免费机场替代方案",published
+/free-airport/expiration/,"免费额度到期、清零与续费处理指南",B,1200,"免费额度用完怎么办",published
+/free-airport/limitations/,"免费机场常见使用限制与查询清单",B,1200,"免费机场限制",published
+/free-airport/long-term/,"长期免费机场判断指南：如何识别真实条件与条款变更",A,2500,"长期免费机场",published
+/free-airport/quota/,"免费额度管理与流量省流实战指南",B,1200,"免费机场额度",published
+/free-airport/safety/,"免费服务风险与消费判断完整指南",S++,12000,"免费机场安全吗",published_pending_10k_expansion
+/free-airport/trial/,"不同试用条件及到期处理完整指南",S+,10000,"免费机场试用",published_pending_10k_expansion
+/free-airport/,"免费机场完整选择指南：长期免费、限时试用、额度、限制与替代方案",S++,15000,"免费机场",published_pending_10k_expansion
+/free-resources/materials/,"免费授权素材与商用版权核对指南",B,1200,"免费素材",published
+/free-resources/public-services/,"免费公共服务配额与合理使用指南",B,1200,"免费公共服务",published
+/free-resources/software/,"免费软件许可与安全获取指南",B,1200,"开源免费软件",published
+/free-resources/,"免费资源、使用许可与实际限制综合指南",S+,10000,"免费资源",published_pending_10k_expansion
+/free-tools/,"免费工具与实用效率资源导航",B,1200,"免费工具",published
+/free-vpn/,"免费 VPN 与免费机场有什么区别？",A,2500,"免费VPN",published
+/glossary/,"FreeAirport 专业术语词典",A,2500,"机场术语解释",published
+/guides/,"FreeAirport 知识指南目录",B,1200,"免费机场教程",published
+/methodology/,"研究方法与计算口径说明",C,1200,"研究方法",published
+/privacy/,"隐私政策",C,1200,"隐私政策",published
+/research/annual-cost/,"研究 03：年付折算，到底怎么算？",A,2500,"年付折算",published
+/research/free-conditions/,"研究 01：免费权益条件观察",A,2500,"免费权益条件",published
+/research/methodology/,"FreeAirport 研究方法论与证据分级规范（V1.0）",A,2500,"FreeAirport研究方法",published
+/research/price-history/,"研究 05：价格变化与免费条件变更记录",B,1200,"机场价格历史",published
+/research/quota-reset/,"流量重置、自然月、30天周期与额度管理",S+,10000,"机场流量重置",published_pending_10k_expansion
+/research/traffic-cost/,"机场流量成本研究：月付、年付、一次性流量及实际使用成本",S++,12000,"机场流量成本",published_pending_10k_expansion
+/software/,"免费软件与开源工具大全（11 类用户任务）",S,4000,"免费软件",published
+/sources/,"资料来源与核验状态总览",C,1200,"资料来源",published

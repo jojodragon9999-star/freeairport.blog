@@ -1,0 +1,39 @@
+{
+  "siteId": "freeairport-blog",
+  "chineseBrand": "免费机场",
+  "englishBrand": "FreeAirport",
+  "shortName": "FA",
+  "domain": "freeairport.blog",
+  "canonicalOrigin": "https://freeairport.blog",
+  "language": "zh-CN",
+  "deploymentTarget": "Apache Static Site",
+  "publishMode": "private_review_package",
+  "publicIndexEnabled": false,
+  "affiliateLinksEnabled": true,
+  "slogan": "免费额度，够用多久？",
+  "proposition": "看懂免费条件，算清真实成本。",
+  "researchTheme": "免费权益与真实使用成本",
+  "signatureTool": "FreeAirport免费额度计算器",
+  "contact": {
+    "telegram": "@yzq1529561465",
+    "scope": "仅用于本站反馈、内容纠错与站点沟通，非任何第三方品牌客服"
+  },
+  "visualTheme": {
+    "name": "Free Flight / 自由纸航",
+    "background": "#FCF8F1",
+    "surface": "#FFFDF9",
+    "surfaceSoft": "#FFF0E4",
+    "primary": "#FF500C",
+    "primaryHover": "#DB3D00",
+    "primaryText": "#B83200",
+    "ink": "#10192B",
+    "secondary": "#667085",
+    "navy": "#121C30",
+    "border": "#E9DFD2",
+    "success": "#16794E",
+    "warning": "#A15C00"
+  },
+  "methodologyVersion": "1.0.0",
+  "createdAt": "2026-12-31",
+  "lastReviewedAt": "2026-12-31"
+}

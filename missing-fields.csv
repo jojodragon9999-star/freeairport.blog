@@ -1,0 +1,15 @@
+entityType,entityId,field,status,reason,blocking
+brand,twilight-accelerate..jilianyun (33 brands),plans,missing_source,工作区未提供V2.2增强版品牌清单原文,false
+brand,twilight-accelerate..jilianyun (33 brands),launchYear,missing_source,工作区未提供品牌成立年份资料,false
+brand,twilight-accelerate..jilianyun (33 brands),protocols,missing_source,工作区未提供协议资料,false
+brand,twilight-accelerate..jilianyun (33 brands),regions,missing_source,工作区未提供节点地区资料,false
+brand,twilight-accelerate..jilianyun (33 brands),paymentMethods,missing_source,工作区未提供支付方式资料,false
+brand,twilight-accelerate..jilianyun (33 brands),deviceLimit,missing_source,工作区未提供设备限制资料,false
+brand,twilight-accelerate..jilianyun (33 brands),logo,missing_source,无原始品牌Logo文件，采用本站原创文字几何识别徽标,false
+brand,kexinyun,coupon_discount_and_expiry,pending_verification,优惠码kexin888缺少实时折扣比例与截止日期核验,false
+brand,kexinyun,official_non_affiliate_url,missing_source,仅提供推广链接，未另行提供独立非推广官网URL,false
+free_rights,free-airport-services,verified_entries,none_verified,当前资料无已核验长期免费机场记录，页面如实展示暂无记录,false
+knowledge_base,free-resources-48,raw_48_files,missing_source,工作区未提供免费资源分享大全V1.0原始文本,false
+research,network-performance,real_measurement_samples,not_measured,无授权实测环境，仅提供可复现研究方法与指标说明,false
+seo,search-console,real_impressions_clicks,not_connected,未授权连接GSC或Bing Webmaster，采用编辑研究优先级标记,false
+deployment,apache-server,live_apache_verification,not_verified_locally,本地无真实Apache服务器环境，交付标准配置与部署说明,false

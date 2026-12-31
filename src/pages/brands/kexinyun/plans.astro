@@ -1,0 +1,133 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import AffiliateLink from '@components/disclosure/AffiliateLink.astro';
+import ObservatoryBarChart from '@components/charts/ObservatoryBarChart.astro';
+import brandsData from '@data/brands/brands.json';
+import plansData from '@data/plans/plans.json';
+import { calculateRealCost } from '@lib/calculators/index';
+import type { Brand, Plan } from '@lib/validation/schemas';
+
+const kexinyun = (brandsData as Brand[]).find((b) => b.slug === 'kexinyun')!;
+const plans = (plansData as Plan[]).filter((p) => p.brandSlug === 'kexinyun');
+
+const monthlyChart = plans
+  .filter((p) => p.coverageMonths)
+  .map((p) => {
+    const avg = p.actualPriceCny / (p.coverageMonths || 1);
+    return {
+      label: p.name,
+      value: avg,
+      displayValue: `${avg.toFixed(2)} 元/月`,
+      subLabel: `一次实付 ${p.actualPriceCny}元 · ${p.monthlyQuotaGB}GB/月`,
+      color: p.billingCycle === 'annual' ? ('green' as const) : ('blue' as const),
+    };
+  });
+
+const headings = [
+  { depth: 2, slug: 'all-plans', text: '一、可信云 6 档套餐完整价格对照' },
+  { depth: 2, slug: 'annual-vs-monthly', text: '二、年费小礼包 96元/年 与月付 25元 的真实区别' },
+  { depth: 2, slug: 'onetime-50g', text: '三、50元 50GB 轻量不限时包适合谁？' },
+  { depth: 2, slug: 'scenarios', text: '四、60GB/月 流量能用多久（场景演算）' },
+];
+---
+
+<ArticleLayout
+  title="可信云套餐价格明细｜年付96元(60GB/月)、月付25元与50GB不限时包拆解 - 免费机场"
+  description="核对可信云全部6档套餐的实际支付金额、付款周期、每月流量、折合月均成本与名义单价，区分年付小礼包与一次性不限时流量包。"
+  h1="可信云套餐价格明细与真实成本拆解"
+  eyebrow="可信云专项 · 套餐与成本"
+  directAnswer="可信云属于付费服务（非免费机场），共记录 6 档套餐：年费小礼包为一次支付 96 元/年、每月 60GB（折合月均 8 元/月）；月付档从 25 元/月（150GB）至 200 元/月（1.5TB）；另有 50 元一次性 50GB 轻量不限时包（不按月刷新，且不参与优惠活动）。"
+  contentLevel="A"
+  showAffiliateNotice={true}
+  headings={headings}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '机场品牌库', href: '/brands/' },
+    { label: '可信云', href: '/brands/kexinyun/' },
+    { label: '套餐明细' },
+  ]}
+>
+  <h2 id="all-plans">一、可信云 6 档套餐完整价格对照</h2>
+  <p>
+    以下价格与流量数据均来自本轮提供资料（<code>SRC-002</code>），属于资料声明口径。折合月均与单位流量成本由本站公式实时计算：
+  </p>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>套餐</th>
+          <th>一次实付</th>
+          <th>周期</th>
+          <th>流量额度</th>
+          <th>折合月均</th>
+          <th>名义单价</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plans.map((p) => {
+          const r = calculateRealCost({
+            actualPriceCny: p.actualPriceCny,
+            billingCycle: p.billingCycle === 'free' ? 'monthly' : p.billingCycle,
+            coverageMonths: p.coverageMonths,
+            monthlyQuotaGB: p.monthlyQuotaGB,
+            totalQuotaGB: p.totalQuotaGB,
+          });
+          return (
+            <tr>
+              <td><strong>{p.name}</strong></td>
+              <td class="tabular">{p.actualPriceCny} 元</td>
+              <td>{p.billingCycle === 'annual' ? '年付（12个月）' : p.billingCycle === 'one_time' ? '一次性不限时' : '月付'}</td>
+              <td class="tabular">{p.billingCycle === 'one_time' ? `总计 ${p.totalQuotaGB}GB` : `${p.monthlyQuotaGB}GB / 月`}</td>
+              <td class="tabular">{r.monthlyAverageCny !== null ? `${r.monthlyAverageCny.toFixed(2)} 元/月` : '不按月折算'}</td>
+              <td class="tabular">{r.nominalCostPerGB !== null ? `${r.nominalCostPerGB.toFixed(4)} 元/GB` : '—'}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <ObservatoryBarChart
+    title="可信云周期套餐月均折算成本对比（不含一次性包）"
+    unit="元 / 月"
+    dataTag="计算结果"
+    source="SRC-002 资料声明 + SRC-CALC"
+    sampleSize="5 档周期套餐"
+    date="2026-12-31"
+    formulaNote="月均折算 = 实际支付总额 ÷ 覆盖月份（年费小礼包：96 ÷ 12 = 8 元/月）。"
+    limitation="一次性不限时包没有固定覆盖月份，因此不纳入月均折算柱状图。"
+    data={monthlyChart}
+  />
+
+  <h2 id="annual-vs-monthly">二、年费小礼包 96元/年 与月付 25元 的真实区别</h2>
+  <p>
+    很多预算敏感用户容易把“年付 96 元、折合每月 8 元”和“月付 25 元”直接当成同档套餐打折。实际上两者存在三处硬性差异：
+  </p>
+  <ul>
+    <li><strong>一次现金支出不同</strong>：年费小礼包必须一次性支付 96 元，而非每月支付 8 元；如果只使用 3 个月就停用，年付的实际月均成本会上升至 32 元/月，反而高于月付 25 元。</li>
+    <li><strong>月度流量上限不同</strong>：年费小礼包每月 60GB，基础版月付每月 150GB，两者并非等价流量档位。</li>
+    <li><strong>适用场景不同</strong>：稳定轻量使用（每月 ≤ 60GB 且确定使用 4 个月以上）选年费小礼包单月成本更低；短期测试或单月需求超过 60GB 的用户更适合月付。</li>
+  </ul>
+
+  <h2 id="onetime-50g">三、50元 50GB 轻量不限时包适合谁？</h2>
+  <p>
+    轻量不限时包实际支付 50 元，提供总计 50GB 流量（名义单价 1.00 元/GB），资料描述不限时、不按月刷新，且<strong>不参与优惠活动</strong>。
+  </p>
+  <p>
+    该套餐的单位流量单价明显高于年费小礼包（约 0.1333 元/GB）和月付基础版（约 0.1667 元/GB），因此<strong>不适合日常高频使用</strong>；它的价值在于“极低频备用”：例如每月只消耗 3–5GB 查阅资料、不希望每月浪费未用完重置额度的用户，50GB 可跨多月缓慢消耗。
+  </p>
+
+  <h2 id="scenarios">四、60GB/月 流量能用多久（情景演算）</h2>
+  <p>按资料声明 x1 流量倍率，在不同日均消耗下的情景演算（非实测统计）：</p>
+  <ul>
+    <li><strong>日均 0.5GB（网页搜索、文档、邮件）</strong>：理论可撑 120 天，按每 30 天刷新规则每月仅消耗约 15GB，绰绰有余。</li>
+    <li><strong>日均 2.0GB（日常办公 + 适量高清视频）</strong>：<code>60GB ÷ 2GB/天 = 30天</code>，刚好覆盖整月周期。</li>
+    <li><strong>日均 4.0GB（高频 1080P/4K 视频或大文件同步）</strong>：约 15 天耗尽，建议改看 150GB/月 及以上档位。</li>
+  </ul>
+
+  <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+    <AffiliateLink href={kexinyun.affiliateUrl} brandName={kexinyun.name} label="前往可信云核对实时套餐" />
+    <a href="/brands/kexinyun/coupon/" class="btn btn-secondary btn-sm">查看优惠码 kexin888 说明</a>
+  </div>
+</ArticleLayout>

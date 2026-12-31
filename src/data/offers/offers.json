@@ -1,0 +1,16 @@
+[
+  {
+    "offerId": "kexinyun-kexin888",
+    "brandId": "brand-01",
+    "brandSlug": "kexinyun",
+    "brandName": "可信云",
+    "code": "kexin888",
+    "discountText": null,
+    "validUntil": null,
+    "applicablePlans": "待核验适用套餐范围；资料明确轻量不限时包不参与优惠活动",
+    "verificationStatus": "pending_verification",
+    "sourceId": "SRC-002",
+    "lastCheckedAt": "2026-12-31",
+    "notes": "严禁自行推算优惠金额，请在结账页面确认实时折扣与适用条件。"
+  }
+]

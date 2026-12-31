@@ -1,0 +1,16 @@
+# Dependencies & Astro build cache
+node_modules/
+.astro/
+dist/
+
+# Private source materials & internal audit reports (never publish to public repo)
+private-data/
+reports/
+
+# Local environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

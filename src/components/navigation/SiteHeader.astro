@@ -1,0 +1,257 @@
+---
+import { MAIN_NAV, SITE_CONFIG } from '@data/site';
+import Logo from '@components/brand/Logo.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="免费机场 FreeAirport 首页">
+      <Logo />
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {MAIN_NAV.map((item, idx) => {
+        const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+        return (
+          <div class="nav-item" data-nav-item={idx}>
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+            {item.children && item.children.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  class="nav-expand-btn"
+                  aria-label={`展开${item.label}子菜单`}
+                  aria-expanded="false"
+                  data-nav-toggle={idx}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div class="nav-dropdown" role="menu">
+                  {item.children.map((child) => (
+                    <a href={child.href} role="menuitem">
+                      <strong>{child.label}</strong>
+                      <span>{child.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="open-search-btn" aria-label="打开全站搜索">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+          <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>搜索</span>
+      </button>
+      <a href="/tools/traffic-calculator/" class="btn btn-primary btn-sm header-calc-cta" style="white-space:nowrap;">
+        算可用天数
+      </a>
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn"
+        id="open-mobile-menu-btn"
+        aria-label="打开移动端导航菜单"
+        aria-expanded="false"
+      >
+        菜单
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 移动端抽屉菜单 -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-pagefind-ignore>
+  <div class="mobile-drawer-panel" role="dialog" aria-label="移动端导航">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px dashed var(--color-border-strong);">
+      <Logo />
+      <button type="button" class="icon-btn" id="close-mobile-menu-btn" aria-label="关闭导航菜单">关闭</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {MAIN_NAV.map((item) => (
+        <details style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:10px;padding:10px 14px;">
+          <summary style="font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <a href={item.href} style="color:var(--color-ink);text-decoration:none;">{item.label}</a>
+            <span class="meta-text" style="font-size:0.78rem;">展开 ▾</span>
+          </summary>
+          {item.children && (
+            <ul style="list-style:none;padding:10px 0 2px;margin:0;display:flex;flex-direction:column;gap:8px;">
+              {item.children.map((child) => (
+                <li>
+                  <a href={child.href} style="font-size:0.9rem;text-decoration:none;color:var(--color-secondary);">
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
+      ))}
+    </div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--color-border-strong);font-size:0.84rem;color:var(--color-secondary);">
+      站长联系：{SITE_CONFIG.telegram}（仅限站点纠错与反馈）
+    </div>
+  </div>
+</div>
+
+<!-- 全站 Pagefind 搜索弹窗 -->
+<div class="search-modal" id="search-modal" aria-hidden="true" data-pagefind-ignore>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <strong style="font-size:1.05rem;">全站静态搜索</strong>
+        <span class="meta-text" style="margin-left:8px;">支持中文、品牌别名、套餐流量与工具检索</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-search-btn" aria-label="关闭搜索弹窗">ESC 关闭</button>
+    </div>
+    <div id="pagefind-search-container">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <label for="fallback-search-input" class="sr-only">搜索站内内容</label>
+        <input
+          id="fallback-search-input"
+          type="search"
+          class="field-input"
+          placeholder="试试搜索：免费机场、可信云、60GB、年付、免费试用、流量计算、客户端、AI工具..."
+        />
+      </div>
+      <div id="search-results-box" class="meta-text">输入关键词开始搜索（构建后自动启用 Pagefind 静态全文索引）。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Desktop keyboard / button expand for dropdowns
+  document.querySelectorAll('[data-nav-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = btn.getAttribute('data-nav-toggle');
+      const parent = document.querySelector(`[data-nav-item="${idx}"]`);
+      const isOpen = parent?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item.open').forEach((el) => {
+      el.classList.remove('open');
+      const b = el.querySelector('[data-nav-toggle]');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Mobile drawer
+  const drawer = document.getElementById('mobile-drawer');
+  const openDrawerBtn = document.getElementById('open-mobile-menu-btn');
+  const closeDrawerBtn = document.getElementById('close-mobile-menu-btn');
+  const toggleDrawer = (open: boolean) => {
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    openDrawerBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  openDrawerBtn?.addEventListener('click', () => toggleDrawer(true));
+  closeDrawerBtn?.addEventListener('click', () => toggleDrawer(false));
+  drawer?.addEventListener('click', (e) => {
+    if (e.target === drawer) toggleDrawer(false);
+  });
+
+  // Pagefind Search Modal
+  const searchModal = document.getElementById('search-modal');
+  const openSearchBtn = document.getElementById('open-search-btn');
+  const closeSearchBtn = document.getElementById('close-search-btn');
+  const searchInput = document.getElementById('fallback-search-input') as HTMLInputElement | null;
+  const resultsBox = document.getElementById('search-results-box');
+  let pagefindMod: any = null;
+
+  const loadPagefind = async () => {
+    if (pagefindMod) return pagefindMod;
+    try {
+      const path = '/pagefind/pagefind.js';
+      pagefindMod = await import(/* @vite-ignore */ path);
+      if (pagefindMod.init) await pagefindMod.init();
+      return pagefindMod;
+    } catch {
+      return null;
+    }
+  };
+
+  const openSearch = async () => {
+    if (!searchModal) return;
+    searchModal.classList.add('open');
+    searchModal.setAttribute('aria-hidden', 'false');
+    searchInput?.focus();
+    await loadPagefind();
+  };
+
+  const closeSearch = () => {
+    if (!searchModal) return;
+    searchModal.classList.remove('open');
+    searchModal.setAttribute('aria-hidden', 'true');
+  };
+
+  openSearchBtn?.addEventListener('click', openSearch);
+  closeSearchBtn?.addEventListener('click', closeSearch);
+  searchModal?.addEventListener('click', (e) => {
+    if (e.target === searchModal) closeSearch();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSearch();
+      toggleDrawer(false);
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  let debounceTimer: number | undefined;
+  searchInput?.addEventListener('input', () => {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(async () => {
+      const q = searchInput.value.trim();
+      if (!resultsBox) return;
+      if (!q) {
+        resultsBox.innerHTML = '输入关键词开始搜索：免费机场、可信云、60GB、年付、免费试用、流量计算、客户端、AI工具。';
+        return;
+      }
+      const pf = await loadPagefind();
+      if (!pf) {
+        resultsBox.innerHTML = '提示：当前为开发预览或索引尚未生成，执行 npm run build 后将启用 Pagefind 全文搜索。';
+        return;
+      }
+      const search = await pf.search(q);
+      if (!search.results.length) {
+        resultsBox.innerHTML = `<p>未找到与“<strong>${q.replace(/</g, '&lt;')}</strong>”匹配的页面。可尝试换用品牌名称、流量数值或访问<a href="/brands/">品牌数据库</a>。</p>`;
+        return;
+      }
+      const top = await Promise.all(search.results.slice(0, 8).map((r: any) => r.data()));
+      resultsBox.innerHTML = top
+        .map(
+          (item: any) => `
+          <div style="padding:12px 0;border-bottom:1px solid var(--color-border);">
+            <a href="${item.url}" style="font-weight:700;font-size:1rem;color:var(--color-ink);text-decoration:none;display:block;margin-bottom:4px;">
+              ${item.meta?.title || item.url}
+            </a>
+            <div style="font-size:0.86rem;color:var(--color-secondary);">${item.excerpt}</div>
+          </div>`
+        )
+        .join('');
+    }, 150);
+  });
+</script>

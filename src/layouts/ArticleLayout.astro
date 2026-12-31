@@ -1,0 +1,158 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  eyebrow?: string;
+  directAnswer?: string;
+  contentLevel?: string;
+  updatedAt?: string;
+  sourceSummary?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  headings?: HeadingItem[];
+  showAffiliateNotice?: boolean;
+  canonicalPath?: string;
+  extraSchemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  h1,
+  eyebrow = '独立知识专题',
+  directAnswer,
+  contentLevel,
+  updatedAt = SITE_CONFIG.lastReviewedAt,
+  sourceSummary = '来源：FreeAirport 事实核验数据库与公开计算模型',
+  breadcrumbs = [],
+  headings = [],
+  showAffiliateNotice = false,
+  canonicalPath = Astro.url.pathname,
+  extraSchemas = [],
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.origin).toString();
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: b.label,
+          item: b.href ? new URL(b.href, SITE_CONFIG.origin).toString() : canonicalUrl,
+        })),
+      }
+    : null;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  datePublished: updatedAt,
+  dateModified: updatedAt,
+  inLanguage: 'zh-CN',
+  mainEntityOfPage: canonicalUrl,
+  publisher: {
+    '@type': 'Organization',
+    name: `${SITE_CONFIG.brandCn} (${SITE_CONFIG.brandEn})`,
+    url: `${SITE_CONFIG.origin}/`,
+  },
+};
+
+const schemas = [articleSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : []), ...extraSchemas];
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} schemas={schemas} ogType="article">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true" data-pagefind-ignore></div>
+
+  <div class="container section-tight">
+    {breadcrumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="面包屑导航" data-pagefind-ignore>
+        {breadcrumbs.map((b, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {b.href ? <a href={b.href}>{b.label}</a> : <span aria-current="page">{b.label}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+
+    <div class="article-layout">
+      <article class="article-main">
+        <header class="article-header">
+          <div class="eyebrow">{eyebrow}</div>
+          <h1>{h1}</h1>
+          <div class="article-meta-bar">
+            {contentLevel && <span class="badge badge-primary">深度等级 {contentLevel}</span>}
+            <span>最后核验：{updatedAt}</span>
+            <span>{sourceSummary}</span>
+          </div>
+        </header>
+
+        {directAnswer && (
+          <section class="direct-answer-card" aria-label="直接答案摘要">
+            <div class="direct-answer-title">直接答案 · AEO / GEO 核心结论</div>
+            <p style="margin:0;font-weight:500;">{directAnswer}</p>
+          </section>
+        )}
+
+        {showAffiliateNotice && (
+          <div class="disclosure-banner">
+            <strong>透明度与商业披露：</strong>{SITE_CONFIG.affiliateDisclosure}
+          </div>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+      </article>
+
+      {tocItems.length > 0 && (
+        <aside class="article-toc" aria-label="文章目录" data-pagefind-ignore>
+          <div class="article-toc-title">本页目录</div>
+          <ul>
+            {tocItems.map((h) => (
+              <li class={h.depth === 3 ? 'toc-depth-3' : undefined}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--color-border-strong);display:flex;flex-direction:column;gap:8px;">
+            <a href="/tools/traffic-calculator/" class="btn btn-primary btn-sm">免费额度计算器</a>
+            <a href="/brands/" class="btn btn-secondary btn-sm">查看34家品牌库</a>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+
+  <script>
+    const bar = document.getElementById('reading-progress');
+    if (bar) {
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = `${pct.toFixed(1)}%`;
+      }, { passive: true });
+    }
+  </script>
+</BaseLayout>

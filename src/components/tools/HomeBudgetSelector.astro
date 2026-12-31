@@ -1,0 +1,115 @@
+---
+import plansData from '@data/plans/plans.json';
+---
+
+<section class="section section-divider" id="budget-selector-home">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">Module 09 · 客观预算选择器</div>
+        <h2>按你的真实预算与流量需求筛选套餐</h2>
+        <p class="section-lead">
+          先执行硬性条件过滤，再按客观月均成本排序。商业展示权重绝不干预结果；若预算为 0 元且无已核验免费套餐，绝不自动替换为付费结果。
+        </p>
+      </div>
+      <a href="/tools/budget-selector/" class="btn btn-secondary btn-sm">打开完整预算选择器 →</a>
+    </div>
+
+    <div class="ticket-card">
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="field-group">
+          <label class="field-label" for="hb-monthly">每月预算（元）</label>
+          <input id="hb-monthly" type="number" min="0" value="15" class="field-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="hb-upfront">可接受一次实付上限（元）</label>
+          <input id="hb-upfront" type="number" min="0" value="100" class="field-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="hb-quota">每月流量需求（GB）</label>
+          <input id="hb-quota" type="number" min="0" value="50" class="field-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="hb-cycle">计费周期偏好</label>
+          <select id="hb-cycle" class="field-select">
+            <option value="all">接受月付、年付及一次性包</option>
+            <option value="monthly_only">仅月付（不接受年付）</option>
+            <option value="annual_ok">接受年付（不含一次性包）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="hb-results" aria-live="polite" style="padding-top:16px;border-top:1.5px dashed var(--color-border-strong);"></div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ plansData }}>
+  const monthlyEl = document.getElementById('hb-monthly');
+  const upfrontEl = document.getElementById('hb-upfront');
+  const quotaEl = document.getElementById('hb-quota');
+  const cycleEl = document.getElementById('hb-cycle');
+  const outEl = document.getElementById('hb-results');
+
+  function renderBudgetHome() {
+    if (!monthlyEl || !upfrontEl || !quotaEl || !cycleEl || !outEl) return;
+    const mBudget = Number(monthlyEl.value);
+    const maxUp = Number(upfrontEl.value);
+    const needGB = Number(quotaEl.value);
+    const mode = cycleEl.value;
+
+    if (mBudget === 0) {
+      outEl.innerHTML = `
+        <div class="disclosure-banner" style="margin:0;">
+          <strong>0 元预算匹配结果：暂无已核验的免费机场套餐记录。</strong><br/>
+          本站不自动将付费套餐塞入 0 元筛选结果。你可以查看<a href="/free-airport/">免费机场条件与判断指南</a>或<a href="/free-resources/">免费软件与开源资源</a>。
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-weight:700;">主动展开查看最低门槛付费替代参考</summary>
+            <p style="margin:8px 0 0;">当前已核验付费库中门槛最低为可信云「年费小礼包」：一次支付 96 元/年（折合月均 8 元/月，每月 60GB，资料声明每 30 天刷新）。<a href="/brands/kexinyun/plans/">查看明细 →</a></p>
+          </details>
+        </div>`;
+      return;
+    }
+
+    const matched = plansData.filter((p) => {
+      if (mode === 'monthly_only' && p.billingCycle !== 'monthly') return false;
+      if (mode === 'annual_ok' && p.billingCycle === 'one_time') return false;
+      if (p.actualPriceCny > maxUp) return false;
+      if (p.billingCycle === 'one_time') {
+        return (p.totalQuotaGB || 0) >= needGB;
+      }
+      const monthlyAvg = p.actualPriceCny / (p.coverageMonths || 1);
+      return monthlyAvg <= mBudget && (p.monthlyQuotaGB || 0) >= needGB;
+    });
+
+    if (!matched.length) {
+      outEl.innerHTML = `<p class="meta-text" style="margin:0;">当前硬性条件下暂无匹配的已核验套餐（提示：可信云年费小礼包需一次实付 96 元，月付基础版需月预算 25 元）。</p>`;
+      return;
+    }
+
+    outEl.innerHTML = `
+      <div style="font-size:0.88rem;color:var(--color-secondary);margin-bottom:12px;">
+        共匹配 <strong>${matched.length}</strong> 个满足硬性条件的已核验套餐（按客观成本排序）：
+      </div>
+      <div class="grid-3">
+        ${matched
+          .map((p) => {
+            const avg = p.coverageMonths ? `${(p.actualPriceCny / p.coverageMonths).toFixed(2)} 元/月` : '一次性总流量（不按月折算）';
+            const quotaText = p.billingCycle === 'one_time' ? `总流量 ${p.totalQuotaGB}GB（不限时）` : `每月 ${p.monthlyQuotaGB}GB`;
+            return `
+              <div style="background:var(--color-background);border:1px solid var(--color-border-strong);border-radius:12px;padding:16px;">
+                <div style="font-weight:800;font-size:1rem;">${p.brandName} · ${p.name}</div>
+                <div class="tabular" style="font-size:1.25rem;font-weight:800;color:var(--color-primary-text);margin:6px 0;">
+                  实付 ${p.actualPriceCny} 元
+                </div>
+                <div class="meta-text">${avg} · ${quotaText}</div>
+                <div style="margin-top:10px;"><a href="/brands/${p.brandSlug}/plans/" style="font-weight:700;font-size:0.86rem;">核对套餐详情 →</a></div>
+              </div>`;
+          })
+          .join('')}
+      </div>`;
+  }
+
+  [monthlyEl, upfrontEl, quotaEl, cycleEl].forEach((el) => el?.addEventListener('input', renderBudgetHome));
+  renderBudgetHome();
+</script>

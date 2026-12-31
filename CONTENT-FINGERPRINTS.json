@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-12-31",
+  "crossSiteChecked": false,
+  "fingerprints": {
+    "/about/": {
+      "sha256": "4b861946b31346c88321011fc7f052d476464b1cee414d3052ec7d7470994aa8",
+      "effectiveCjkChars": 237,
+      "canonicalUrl": "https://freeairport.blog/about/"
+    },
+    "/ai-creation/comics/": {
+      "sha256": "d64ad3f89abb7240a523639bb1f56a883772e240649bec9d4e643ade6574cbad",
+      "effectiveCjkChars": 100,
+      "canonicalUrl": "https://freeairport.blog/ai-creation/comics/"
+    },
+    "/ai-creation/short-drama/": {
+      "sha256": "70edb2125005f73456b55c7f64f1f471b2f50105068a70371060933728a5a962",
+      "effectiveCjkChars": 131,
+      "canonicalUrl": "https://freeairport.blog/ai-creation/short-drama/"
+    },
+    "/ai-creation/": {
+      "sha256": "6e2b89a3f50d5ea48b19391613361e9520c52ed770c97c8d8cabd9adcc97edf8",
+      "effectiveCjkChars": 246,
+      "canonicalUrl": "https://freeairport.blog/ai-creation/"
+    },
+    "/ai-tools/": {
+      "sha256": "a77a73304b153184e5eeaf27fdae1c4011e5825e0620c296d450c51e6beb889e",
+      "effectiveCjkChars": 540,
+      "canonicalUrl": "https://freeairport.blog/ai-tools/"
+    },
+    "/budget-airport/annual/": {
+      "sha256": "44129920bf3f8f9c07189303180389722487e843f2fe103144b3aefe7938dd6b",
+      "effectiveCjkChars": 114,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/annual/"
+    },
+    "/budget-airport/hidden-costs/": {
+      "sha256": "d1d75c1e544bc252c2fb158bf1b2db60b5571b250e8f97cc2822cf86e9d7c0fa",
+      "effectiveCjkChars": 178,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/hidden-costs/"
+    },
+    "/budget-airport/low-cost/": {
+      "sha256": "81f01bdfcc0cabb964a02417541711949a7d8b7533fa77a95e802eb9ae7e2576",
+      "effectiveCjkChars": 124,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/low-cost/"
+    },
+    "/budget-airport/monthly/": {
+      "sha256": "ec908fd81ba25afa1a09b67739b70e2d7c7da2fbead3ba77814b404346da4ad7",
+      "effectiveCjkChars": 101,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/monthly/"
+    },
+    "/budget-airport/one-time/": {
+      "sha256": "6e25b0ad8a98a156ad2b58e683f93cfac6fbd4d5d4504bcfac39da26119dedd9",
+      "effectiveCjkChars": 118,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/one-time/"
+    },
+    "/budget-airport/": {
+      "sha256": "dab7c644946c74875bc6e80841ab58c731b08f3e8e818b69eddff07f3536b7aa",
+      "effectiveCjkChars": 602,
+      "canonicalUrl": "https://freeairport.blog/budget-airport/"
+    },
+    "/compare/free-vs-paid/": {
+      "sha256": "deeb66d66e98eb32164220c9c39bfabc07fda63a538313a88a61acd11e15e625",
+      "effectiveCjkChars": 1654,
+      "canonicalUrl": "https://freeairport.blog/compare/free-vs-paid/"
+    },
+    "/compare/monthly-vs-annual/": {
+      "sha256": "b39021e35999e41210da90b869878f058f585340c7b96931605c18a32920a30d",
+      "effectiveCjkChars": 114,
+      "canonicalUrl": "https://freeairport.blog/compare/monthly-vs-annual/"
+    },
+    "/compare/quota-vs-time/": {
+      "sha256": "5a4d04916dfca388163bdb24f12931bfefc7a69c2a9600ac593d097787ac394c",
+      "effectiveCjkChars": 110,
+      "canonicalUrl": "https://freeairport.blog/compare/quota-vs-time/"
+    },
+    "/compare/": {
+      "sha256": "dc4d492bff79ec1bad30f92a7af32e2c2db8294e2e026c5d25b015a249d06b28",
+      "effectiveCjkChars": 82,
+      "canonicalUrl": "https://freeairport.blog/compare/"
+    },
+    "/contact/": {
+      "sha256": "4e6dd44d585f395e33e41a3fa5c283dd9106faae6e3fca9f546a64355d4ec7fe",
+      "effectiveCjkChars": 118,
+      "canonicalUrl": "https://freeairport.blog/contact/"
+    },
+    "/corrections/": {
+      "sha256": "42b76b399664c83b1547afb8bac45df4858c527b7b6818fecf75ad3cad281801",
+      "effectiveCjkChars": 98,
+      "canonicalUrl": "https://freeairport.blog/corrections/"
+    },
+    "/disclaimer/": {
+      "sha256": "d5f41d6e11c82a13d8071a9939e98021192cd222c0aed137ba50528d1ca75741",
+      "effectiveCjkChars": 126,
+      "canonicalUrl": "https://freeairport.blog/disclaimer/"
+    },
+    "/disclosure/": {
+      "sha256": "30f0c65bc799cb8cbaf56cfd25eb0c1029b6b67c238c63808318545b5a77f539",
+      "effectiveCjkChars": 173,
+      "canonicalUrl": "https://freeairport.blog/disclosure/"
+    },
+    "/editorial-policy/": {
+      "sha256": "59777d68e141b4a8f55b4e3662fbb6df7875473505781344af04781d7a475d02",
+      "effectiveCjkChars": 140,
+      "canonicalUrl": "https://freeairport.blog/editorial-policy/"
+    },
+    "/faq/": {
+      "sha256": "e385464f180413299e7ff241f89f2aea7ff456694ae6c2206a3e73ae2bdf4aaf",
+      "effectiveCjkChars": 537,
+      "canonicalUrl": "https://freeairport.blog/faq/"
+    },
+    "/free-airport/alternatives/": {
+      "sha256": "5306d35a784770c06f33d98f185ff42af27e26db3a1b6f85bbcf5712c3367141",
+      "effectiveCjkChars": 206,
+      "canonicalUrl": "https://freeairport.blog/free-airport/alternatives/"
+    },
+    "/free-airport/expiration/": {
+      "sha256": "cd4dd3aec5671598decca023ccd8a13c4aa0deb49138fd94364f4d0a0fb3b528",
+      "effectiveCjkChars": 232,
+      "canonicalUrl": "https://freeairport.blog/free-airport/expiration/"
+    },
+    "/free-airport/limitations/": {
+      "sha256": "242fa94501d96bc3ff9037f22b3d2bb56902d8d64dd0ba99f3870d29848017f6",
+      "effectiveCjkChars": 260,
+      "canonicalUrl": "https://freeairport.blog/free-airport/limitations/"
+    },
+    "/free-airport/long-term/": {
+      "sha256": "b5b7ae2dae4350d88b1614529e24c63e18743558c037855042127013d421dcc8",
+      "effectiveCjkChars": 303,
+      "canonicalUrl": "https://freeairport.blog/free-airport/long-term/"
+    },
+    "/free-airport/quota/": {
+      "sha256": "810b438cd0887cafed6f0ff66fecd9ed29162126f63c2b3c45f331d085536a8f",
+      "effectiveCjkChars": 236,
+      "canonicalUrl": "https://freeairport.blog/free-airport/quota/"
+    },
+    "/free-airport/safety/": {
+      "sha256": "201959c22d58a0c672e39a9fa17aebc1c806cde402aa72388b69e2f5ec183d8a",
+      "effectiveCjkChars": 1049,
+      "canonicalUrl": "https://freeairport.blog/free-airport/safety/"
+    },
+    "/free-airport/trial/": {
+      "sha256": "20f36123576268bfca422eb83787b24d1333d6e4bf97a7cb22a2925612097ba6",
+      "effectiveCjkChars": 489,
+      "canonicalUrl": "https://freeairport.blog/free-airport/trial/"
+    },
+    "/free-airport/": {
+      "sha256": "14ef51e4388b97eb7a6afa78199451353bf57fb5a96bf7253842d247e969cc01",
+      "effectiveCjkChars": 3427,
+      "canonicalUrl": "https://freeairport.blog/free-airport/"
+    },
+    "/free-resources/materials/": {
+      "sha256": "f1108ad476a0ec3d2945baed289a3579ae0277fed2f28d29c36e79356648b105",
+      "effectiveCjkChars": 125,
+      "canonicalUrl": "https://freeairport.blog/free-resources/materials/"
+    },
+    "/free-resources/public-services/": {
+      "sha256": "cf5a1a16fe556c04bcc1d0e665f6e102af54a379c1b783b7ae28c1b66c9d8491",
+      "effectiveCjkChars": 115,
+      "canonicalUrl": "https://freeairport.blog/free-resources/public-services/"
+    },
+    "/free-resources/software/": {
+      "sha256": "bde65711550c90f8afa1b9d5fe8c9696df999a563f153a2d35234b8d8fa6fabc",
+      "effectiveCjkChars": 72,
+      "canonicalUrl": "https://freeairport.blog/free-resources/software/"
+    },
+    "/free-resources/": {
+      "sha256": "1cda74613fcaf2c1ad1b5aab0de54c6462cafdebbfc40c318975ee785dfa6429",
+      "effectiveCjkChars": 455,
+      "canonicalUrl": "https://freeairport.blog/free-resources/"
+    },
+    "/free-tools/": {
+      "sha256": "ce3fa71e22ed8c12d263977ea703b2ed0b050699bf5f8d499d05d3a5e251c8fa",
+      "effectiveCjkChars": 214,
+      "canonicalUrl": "https://freeairport.blog/free-tools/"
+    },
+    "/free-vpn/": {
+      "sha256": "4231600af1ca887598c6675b2d7246a007738d0d25e393a5b2ce0aa0759458ad",
+      "effectiveCjkChars": 208,
+      "canonicalUrl": "https://freeairport.blog/free-vpn/"
+    },
+    "/glossary/": {
+      "sha256": "5038084cef88ecf137faf740cdf26dd45aed8dff200ca7eb0358b6e13bb11f16",
+      "effectiveCjkChars": 250,
+      "canonicalUrl": "https://freeairport.blog/glossary/"
+    },
+    "/guides/": {
+      "sha256": "928a62965c6a0f9be0bdb24c9621ade3be5d1d27264b850b38a118dfb63d935a",
+      "effectiveCjkChars": 130,
+      "canonicalUrl": "https://freeairport.blog/guides/"
+    },
+    "/methodology/": {
+      "sha256": "4f6bb61a6d88bbe52dc734e24ca8a5daa9d5125d1ab253da9e3bb4d466cfa09e",
+      "effectiveCjkChars": 43,
+      "canonicalUrl": "https://freeairport.blog/methodology/"
+    },
+    "/privacy/": {
+      "sha256": "27ae12837cc83d926bc92cb5e0fd7e722fe2c425dd7c9b6bbd7a3bcc23a6fe84",
+      "effectiveCjkChars": 137,
+      "canonicalUrl": "https://freeairport.blog/privacy/"
+    },
+    "/research/annual-cost/": {
+      "sha256": "53c61e7d0d4b5de086e06164296c5da0463c23ce6fe531d65ad7c4ae5f5408b1",
+      "effectiveCjkChars": 111,
+      "canonicalUrl": "https://freeairport.blog/research/annual-cost/"
+    },
+    "/research/free-conditions/": {
+      "sha256": "2da4fefad5b4b55db6343eece24ee649883c8878d90bd1b406a713f84a5f4094",
+      "effectiveCjkChars": 217,
+      "canonicalUrl": "https://freeairport.blog/research/free-conditions/"
+    },
+    "/research/methodology/": {
+      "sha256": "44c13a3686cb17dcf3ce2314878b985727e1573e06c86cc6aee1c816b56e72ee",
+      "effectiveCjkChars": 319,
+      "canonicalUrl": "https://freeairport.blog/research/methodology/"
+    },
+    "/research/price-history/": {
+      "sha256": "bcc12dd192b11fa263621cff9b465c2df024b0dbc21986a8a1d002b46e7b0e24",
+      "effectiveCjkChars": 164,
+      "canonicalUrl": "https://freeairport.blog/research/price-history/"
+    },
+    "/research/quota-reset/": {
+      "sha256": "61129449a0da8532dfc9549a973a68f81d08919815cb48789f1dcabb8825858c",
+      "effectiveCjkChars": 389,
+      "canonicalUrl": "https://freeairport.blog/research/quota-reset/"
+    },
+    "/research/traffic-cost/": {
+      "sha256": "80af6f967058a2f2bc30554d19eeef754e0697d1de38e25ae153e0221c0bf854",
+      "effectiveCjkChars": 1235,
+      "canonicalUrl": "https://freeairport.blog/research/traffic-cost/"
+    },
+    "/software/": {
+      "sha256": "f19fa03ff31498cf56663a98a8c24053a953e565f8a458791a6bfeb09ba85b87",
+      "effectiveCjkChars": 219,
+      "canonicalUrl": "https://freeairport.blog/software/"
+    },
+    "/sources/": {
+      "sha256": "ceaf9ab698ba68137e690720fe12c42c6a242ab1419a52aaca090a057995f029",
+      "effectiveCjkChars": 173,
+      "canonicalUrl": "https://freeairport.blog/sources/"
+    }
+  }
+}

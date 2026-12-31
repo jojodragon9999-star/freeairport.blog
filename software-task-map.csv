@@ -1,0 +1,15 @@
+taskCategory,primaryCanonicalUrl,representativeEntityId,entityName,licenseType,commercialUse,overlapHandling
+文件管理,/software/,FR-SW-002,7-Zip,GNU LGPL + unRAR restriction,allowed,统一归属/software/，避免在/free-resources/重复建站
+文档办公,/software/,FR-SW-001,LibreOffice,MPL-2.0,allowed,主归属/software/，免费资源页仅作摘要引用
+PDF,/software/,SW-PDF-001,PDF24 / Stirling-PDF（开源自托管）,开源/免费,check_license,按任务归属/software/
+图片处理,/software/,SW-IMG-001,GIMP / Inkscape,GPL-3.0,allowed,按任务归属/software/
+视频处理,/software/,FR-SW-003,OBS Studio / Shotcut,GPL-2.0 / GPL-3.0,allowed,AI短剧制作页引用而不重复建产品页
+音频处理,/software/,SW-AUD-001,Audacity,GPL-3.0,allowed,按任务归属/software/
+开发工具,/software/,FR-SW-005,Visual Studio Code,Microsoft License / MIT (Code-OSS),allowed,主归属/software/
+效率工具,/software/,SW-PRO-001,Obsidian（个人免费）/ Logseq（开源）,专有个人免费 / AGPL-3.0,check_license,区分个人免费与商业许可
+系统工具,/software/,SW-SYS-001,Everything / LocalSend,免费软件 / MIT,allowed,按任务归属/software/
+备份与同步,/software/,SW-BAK-001,Syncthing / Rclone,MPL-2.0 / MIT,allowed,按任务归属/software/
+格式转换,/software/,FR-SW-004,FFmpeg / HandBrake,LGPL / GPL,check_license,统一使用唯一实体ID FR-SW-004
+代理客户端,/clients/,FR-CL-001,Clash Verge Rev / v2rayN / sing-box,GPL-3.0,check_license,严格归属/clients/知识中心，不与通用软件页混排
+AI工具,/ai-tools/,FR-AI-001,Google AI Studio / Ollama,API Terms / MIT,check_license,归属/ai-tools/并区分网页版、应用与API额度
+免费素材,/free-resources/materials/,FR-MT-001,Unsplash / Wikimedia Commons,Unsplash License / CC0,restricted,归属/free-resources/materials/并注明商用边界

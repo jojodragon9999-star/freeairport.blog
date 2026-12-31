@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="月度流量预算器｜结合节点倍率与预留比例估算流量需求 - 免费机场"
+  description="输入日均流量、每月使用天数、节点流量倍率与安全预留比例，计算合理的月度套餐流量额度。"
+  canonicalPath="/tools/monthly-usage/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">月度流量预算器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 02 · 月度流量规划</div>
+    <h1>月度流量预算器</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      计算公式：<code>总需求 = 日均用量 × 使用天数 × 节点倍率 × (1 + 预留比例)</code>。
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="ticket-card" id="mu-form" novalidate>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="mu-daily">平均每日用量（GB）</label>
+          <input id="mu-daily" type="number" step="0.1" min="0" value="1.5" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="mu-days">每月活跃使用天数</label>
+          <input id="mu-days" type="number" step="1" min="0" max="31" value="30" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:14px;">
+          <label class="field-label" for="mu-mult">节点流量倍率（如 1x、1.5x、2x）</label>
+          <input id="mu-mult" type="number" step="0.1" min="0.1" value="1" class="field-input" />
+        </div>
+        <div class="field-group" style="margin-bottom:18px;">
+          <label class="field-label" for="mu-buf">安全预留比例（%）</label>
+          <input id="mu-buf" type="number" step="5" min="0" max="100" value="20" class="field-input" />
+        </div>
+        <button type="button" id="mu-reset" class="btn btn-secondary btn-sm">重置默认值</button>
+        <div id="mu-err" class="field-error" style="margin-top:10px;" role="alert"></div>
+      </form>
+
+      <div class="observatory-panel" style="margin:0;">
+        <div class="observatory-header">
+          <h2 class="observatory-title">估算月度需求结果</h2>
+        </div>
+        <div class="observatory-body" aria-live="polite">
+          <div style="margin-bottom:16px;">
+            <div class="meta-text" style="color:var(--chart-muted);">基础流量（不含倍率与预留）</div>
+            <div id="mu-base" class="num-highlight" style="font-size:1.6rem;color:var(--chart-blue);">45.0 GB</div>
+          </div>
+          <div>
+            <div class="meta-text" style="color:var(--chart-muted);">建议套餐月度额度（含倍率与预留）</div>
+            <div id="mu-total" class="num-highlight" style="font-size:2.2rem;color:var(--chart-accent);">54.0 GB</div>
+          </div>
+          <p class="observatory-footnote" style="margin-top:16px;">
+            说明：若计划使用 2x 高倍率专线节点，即使实际传输 45GB，计费消耗也会达到 90GB；预留 20% 可防止月底突发性下载导致提前断流。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { calculateMonthlyUsage } from '@lib/calculators/index';
+    const dEl = document.getElementById('mu-daily') as HTMLInputElement;
+    const daysEl = document.getElementById('mu-days') as HTMLInputElement;
+    const multEl = document.getElementById('mu-mult') as HTMLInputElement;
+    const bufEl = document.getElementById('mu-buf') as HTMLInputElement;
+    const baseEl = document.getElementById('mu-base')!;
+    const totalEl = document.getElementById('mu-total')!;
+    const errEl = document.getElementById('mu-err')!;
+
+    function run() {
+      const res = calculateMonthlyUsage({
+        dailyUsageGB: Number(dEl.value),
+        activeDays: Number(daysEl.value),
+        multiplier: Number(multEl.value),
+        bufferRatio: Number(bufEl.value) / 100,
+      });
+      if (!res.valid) {
+        errEl.textContent = res.error || '输入无效';
+        baseEl.textContent = '—';
+        totalEl.textContent = '—';
+        return;
+      }
+      errEl.textContent = '';
+      baseEl.textContent = `${res.baseNeedGB!.toFixed(1)} GB`;
+      totalEl.textContent = `${res.totalNeedGB!.toFixed(1)} GB`;
+    }
+
+    [dEl, daysEl, multEl, bufEl].forEach((el) => el.addEventListener('input', run));
+    document.getElementById('mu-reset')?.addEventListener('click', () => {
+      dEl.value = '1.5';
+      daysEl.value = '30';
+      multEl.value = '1';
+      bufEl.value = '20';
+      run();
+    });
+    run();
+  </script>
+</BaseLayout>

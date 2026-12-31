@@ -1,0 +1,37 @@
+---
+interface Props {
+  dark?: boolean;
+  compact?: boolean;
+}
+const { dark = false, compact = false } = Astro.props;
+---
+
+<span class="brand-link" style={dark ? 'color:#fff;' : undefined}>
+  <svg
+    width="38"
+    height="38"
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="48" height="48" rx="11" fill={dark ? '#FF500C' : '#121C30'} />
+    <path
+      d="M8 26L40 10L29 39L21 28L8 26Z"
+      fill={dark ? '#FFFDF9' : '#FF500C'}
+    />
+    <path
+      d="M40 10L21 28L29 39L40 10Z"
+      fill={dark ? '#FFD8C7' : '#DB3D00'}
+    />
+    <path
+      d="M21 28L17.5 35.5L24.5 31L21 28Z"
+      fill={dark ? '#121C30' : '#FFFDF9'}
+    />
+  </svg>
+  {!compact && (
+    <span class="brand-wordmark">
+      <span class="brand-cn" style={dark ? 'color:#fff;' : undefined}>免费机场</span>
+      <span class="brand-domain" style={dark ? 'color:#CBD5E1;' : undefined}>freeairport.blog</span>
+    </span>
+  )}
+</span>

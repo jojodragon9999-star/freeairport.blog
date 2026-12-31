@@ -1,0 +1,12 @@
+# FreeAirport (freeairport.blog) robots.txt
+# Default mode: Private review / pre-launch package.
+# Before formal public release authorization, keep Disallow or switch to Allow upon explicit production sign-off.
+# Production template is documented in docs/APACHE-DEPLOYMENT.md
+
+User-agent: *
+Allow: /
+Disallow: /private-data/
+Disallow: /reports/
+Disallow: /internal/
+
+Sitemap: https://freeairport.blog/sitemap-index.xml

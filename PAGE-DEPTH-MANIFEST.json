@@ -1,0 +1,382 @@
+{
+  "generatedAt": "2026-12-31",
+  "totalEffectiveCjkChars": 16421,
+  "pages": [
+    {
+      "canonicalUrl": "/about/",
+      "contentLevel": "C",
+      "actualCjkChars": 237,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/ai-creation/comics/",
+      "contentLevel": "B",
+      "actualCjkChars": 100,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/ai-creation/short-drama/",
+      "contentLevel": "B",
+      "actualCjkChars": 131,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/ai-creation/",
+      "contentLevel": "A",
+      "actualCjkChars": 246,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/ai-tools/",
+      "contentLevel": "S+",
+      "actualCjkChars": 540,
+      "targetCjkChars": 10000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/budget-airport/annual/",
+      "contentLevel": "B",
+      "actualCjkChars": 114,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/budget-airport/hidden-costs/",
+      "contentLevel": "B",
+      "actualCjkChars": 178,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/budget-airport/low-cost/",
+      "contentLevel": "B",
+      "actualCjkChars": 124,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/budget-airport/monthly/",
+      "contentLevel": "B",
+      "actualCjkChars": 101,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/budget-airport/one-time/",
+      "contentLevel": "B",
+      "actualCjkChars": 118,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/budget-airport/",
+      "contentLevel": "S+",
+      "actualCjkChars": 602,
+      "targetCjkChars": 10000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/compare/free-vs-paid/",
+      "contentLevel": "S++",
+      "actualCjkChars": 1654,
+      "targetCjkChars": 12000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/compare/monthly-vs-annual/",
+      "contentLevel": "A",
+      "actualCjkChars": 114,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/compare/quota-vs-time/",
+      "contentLevel": "A",
+      "actualCjkChars": 110,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/compare/",
+      "contentLevel": "A",
+      "actualCjkChars": 82,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/contact/",
+      "contentLevel": "C",
+      "actualCjkChars": 118,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/corrections/",
+      "contentLevel": "C",
+      "actualCjkChars": 98,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/disclaimer/",
+      "contentLevel": "C",
+      "actualCjkChars": 126,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/disclosure/",
+      "contentLevel": "C",
+      "actualCjkChars": 173,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/editorial-policy/",
+      "contentLevel": "C",
+      "actualCjkChars": 140,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/faq/",
+      "contentLevel": "A",
+      "actualCjkChars": 537,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/alternatives/",
+      "contentLevel": "A",
+      "actualCjkChars": 206,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/expiration/",
+      "contentLevel": "B",
+      "actualCjkChars": 232,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/limitations/",
+      "contentLevel": "B",
+      "actualCjkChars": 260,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/long-term/",
+      "contentLevel": "A",
+      "actualCjkChars": 303,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/quota/",
+      "contentLevel": "B",
+      "actualCjkChars": 236,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-airport/safety/",
+      "contentLevel": "S++",
+      "actualCjkChars": 1049,
+      "targetCjkChars": 12000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-airport/trial/",
+      "contentLevel": "S+",
+      "actualCjkChars": 489,
+      "targetCjkChars": 10000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-airport/",
+      "contentLevel": "S++",
+      "actualCjkChars": 3427,
+      "targetCjkChars": 15000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-resources/materials/",
+      "contentLevel": "B",
+      "actualCjkChars": 125,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-resources/public-services/",
+      "contentLevel": "B",
+      "actualCjkChars": 115,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-resources/software/",
+      "contentLevel": "B",
+      "actualCjkChars": 72,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-resources/",
+      "contentLevel": "S+",
+      "actualCjkChars": 455,
+      "targetCjkChars": 10000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-tools/",
+      "contentLevel": "B",
+      "actualCjkChars": 214,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/free-vpn/",
+      "contentLevel": "A",
+      "actualCjkChars": 208,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/glossary/",
+      "contentLevel": "A",
+      "actualCjkChars": 250,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/guides/",
+      "contentLevel": "B",
+      "actualCjkChars": 130,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/methodology/",
+      "contentLevel": "C",
+      "actualCjkChars": 43,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/privacy/",
+      "contentLevel": "C",
+      "actualCjkChars": 137,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/research/annual-cost/",
+      "contentLevel": "A",
+      "actualCjkChars": 111,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/research/free-conditions/",
+      "contentLevel": "A",
+      "actualCjkChars": 217,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/research/methodology/",
+      "contentLevel": "A",
+      "actualCjkChars": 319,
+      "targetCjkChars": 2500,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/research/price-history/",
+      "contentLevel": "B",
+      "actualCjkChars": 164,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/research/quota-reset/",
+      "contentLevel": "S+",
+      "actualCjkChars": 389,
+      "targetCjkChars": 10000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/research/traffic-cost/",
+      "contentLevel": "S++",
+      "actualCjkChars": 1235,
+      "targetCjkChars": 12000,
+      "metTarget": false,
+      "completionStatus": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/software/",
+      "contentLevel": "S",
+      "actualCjkChars": 219,
+      "targetCjkChars": 4000,
+      "metTarget": false,
+      "completionStatus": "published"
+    },
+    {
+      "canonicalUrl": "/sources/",
+      "contentLevel": "C",
+      "actualCjkChars": 173,
+      "targetCjkChars": 1200,
+      "metTarget": false,
+      "completionStatus": "published"
+    }
+  ]
+}

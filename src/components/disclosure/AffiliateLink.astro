@@ -1,0 +1,42 @@
+---
+import { SITE_CONFIG } from '@data/site';
+
+interface Props {
+  href: string;
+  brandName: string;
+  label?: string;
+  className?: string;
+  showInlineDisclosure?: boolean;
+}
+
+const {
+  href,
+  brandName,
+  label = `前往 ${brandName} 官网/注册页`,
+  className = 'btn btn-primary btn-sm',
+  showInlineDisclosure = true,
+} = Astro.props;
+---
+
+{SITE_CONFIG.enableAffiliateLinks ? (
+  <span class="affiliate-cta-wrap" style="display:inline-flex;flex-direction:column;gap:6px;align-items:flex-start;">
+    <a
+      href={href}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class={className}
+      data-affiliate-brand={brandName}
+    >
+      {label} ↗
+    </a>
+    {showInlineDisclosure && (
+      <span class="meta-text" style="font-size:0.76rem;">
+        含推广链接，通过链接注册可能为本站带来佣金。
+      </span>
+    )}
+  </span>
+) : (
+  <span class="badge badge-neutral">
+    商业推广入口当前已由站点配置关闭（品牌档案仍可独立查阅）
+  </span>
+)}

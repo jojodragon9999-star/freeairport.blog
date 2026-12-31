@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FCF8F1"/>
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="#FFFDF9" stroke="#E9DFD2" stroke-width="2"/>
+  <line x1="760" y1="36" x2="760" y2="594" stroke="#D6C7B2" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="90" y="135" fill="#B83200" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="3">FREEAIRPORT.BLOG · 独立第三方中文知识门户</text>
+  <text x="90" y="255" fill="#10192B" font-family="system-ui, sans-serif" font-size="76" font-weight="800">免费额度，</text>
+  <text x="90" y="350" fill="#FF500C" font-family="system-ui, sans-serif" font-size="76" font-weight="800">够用多久？</text>
+  <text x="90" y="425" fill="#586375" font-family="system-ui, sans-serif" font-size="28">看懂免费条件，算清真实成本。</text>
+  <rect x="90" y="475" width="380" height="64" rx="12" fill="#121C30"/>
+  <text x="122" y="516" fill="#FFFFFF" font-family="monospace" font-size="24" font-weight="700">freeairport.blog</text>
+  <path d="M810 330L1115 160L1018 445L940 356L810 330Z" fill="#FF500C"/>
+  <path d="M1115 160L940 356L1018 445L1115 160Z" fill="#DB3D00"/>
+  <path d="M940 356L902 428L968 386L940 356Z" fill="#121C30"/>
+  <path d="M790 480 Q 860 440 910 390" stroke="#FF500C" stroke-width="4" stroke-dasharray="8 8" fill="none"/>
+</svg>

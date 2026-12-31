@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Homepage — Free Flight Aviation Ticket Flagship Layout
+   ========================================================================== */
+
+.hero-section {
+  padding-block: 44px 36px;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-title {
+  font-size: clamp(2.65rem, 5.2vw, 5.1rem); /* 42px mobile -> 82px desktop */
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+
+.hero-title .accent-mark {
+  color: var(--color-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
+  color: var(--color-secondary);
+  max-width: 48ch;
+  margin-bottom: 28px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.86rem;
+  color: var(--color-secondary);
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.hero-visual-stage {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.origami-float {
+  width: 100%;
+  max-width: 520px;
+  animation: origamiFloat 7.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-out);
+  will-change: transform;
+}
+
+@keyframes origamiFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.flight-path-dash {
+  stroke-dasharray: 8 7;
+  animation: dashFlow 22s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+/* Module 03: Deep Navy Homepage Calculator Strip */
+.home-calc-bar {
+  background: var(--color-navy);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-navy);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr auto;
+  align-items: end;
+  gap: 20px;
+}
+
+.home-calc-bar .field-label {
+  color: #CBD5E1;
+}
+
+.home-calc-bar .field-input {
+  background: var(--color-navy-elevated);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.home-calc-bar .field-input:focus {
+  border-color: var(--color-primary);
+}
+
+.home-calc-result {
+  background: rgba(255, 80, 12, 0.14);
+  border: 1px solid rgba(255, 80, 12, 0.45);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+}
+
+.home-calc-result-label {
+  font-size: 0.78rem;
+  color: #FFB496;
+  font-weight: 600;
+}
+
+.home-calc-result-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/* Module 06: Research Ruler Feature */
+.ruler-feature {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.formula-banner {
+  background: var(--color-navy);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Featured Brand Spotlight */
+.kexinyun-spotlight {
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-paper);
+}
+
+.brand-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-navy);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.brand-avatar-orange {
+  background: var(--color-primary);
+}

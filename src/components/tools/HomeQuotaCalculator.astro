@@ -1,0 +1,113 @@
+---
+/** Module 03｜首页深海军蓝流量计算器面板（含一键情景预设） */
+---
+
+<section class="container" id="home-calculator" aria-label="首页免费额度快速计算器">
+  <div class="home-calc-bar">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <div>
+        <span class="badge badge-primary" style="background:rgba(255,80,12,0.2);color:#FFB496;border-color:rgba(255,80,12,0.45);">
+          FreeAirport 免费额度计算器 · 示例估算
+        </span>
+        <h2 style="color:#fff;margin:8px 0 0;font-size:1.35rem;">输入你的可用额度与日均用量，实时算清够用几天</h2>
+      </div>
+      <span style="font-size:0.82rem;color:#94A3B8;">浏览器本地实时计算 · 初始 10GB / 0.5GB = 20天 为示例估算</span>
+    </div>
+
+    <!-- 一键快捷场景预设 -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" aria-label="快捷场景预设">
+      <button type="button" class="btn btn-secondary btn-sm hq-preset" data-q="10" data-d="0.5" style="background:rgba(255,255,255,0.08);color:#E2E8F0;border-color:rgba(255,255,255,0.18);">
+        体验查资料 (10GB / 0.5GB天)
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm hq-preset" data-q="60" data-d="2" style="background:rgba(255,255,255,0.08);color:#E2E8F0;border-color:rgba(255,255,255,0.18);">
+        日常办公+视频 (60GB / 2GB天)
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm hq-preset" data-q="150" data-d="4" style="background:rgba(255,255,255,0.08);color:#E2E8F0;border-color:rgba(255,255,255,0.18);">
+        高频影音/开发 (150GB / 4GB天)
+      </button>
+    </div>
+
+    <form class="home-calc-grid" id="home-quota-form" novalidate>
+      <div class="field-group">
+        <label class="field-label" for="hq-quota">可用额度（GB）</label>
+        <input id="hq-quota" type="number" step="0.1" min="0" value="10" class="field-input" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="hq-daily">每日用量（GB/天）</label>
+        <input id="hq-daily" type="number" step="0.1" min="0" value="0.5" class="field-input" />
+      </div>
+
+      <div class="home-calc-result" aria-live="polite">
+        <div class="home-calc-result-label">预计可用天数（示例估算）</div>
+        <div class="home-calc-result-value tabular" id="hq-output">20 天</div>
+        <div id="hq-sub" style="font-size:0.78rem;color:#CBD5E1;margin-top:2px;">连续估计 20.0 天 · 完整可用 20 天</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="/tools/traffic-calculator/" class="btn btn-primary" style="white-space:nowrap;">
+          详细计算器 →
+        </a>
+        <button type="button" id="hq-reset" class="btn btn-secondary btn-sm" style="background:transparent;color:#CBD5E1;border-color:rgba(255,255,255,0.22);">
+          重置示例值
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const qInput = document.getElementById('hq-quota') as HTMLInputElement | null;
+  const dInput = document.getElementById('hq-daily') as HTMLInputElement | null;
+  const outEl = document.getElementById('hq-output');
+  const subEl = document.getElementById('hq-sub');
+  const resetBtn = document.getElementById('hq-reset');
+
+  function updateHomeCalc() {
+    if (!qInput || !dInput || !outEl || !subEl) return;
+    const q = Number(qInput.value);
+    const d = Number(dInput.value);
+    if (!Number.isFinite(q) || !Number.isFinite(d) || qInput.value.trim() === '' || dInput.value.trim() === '') {
+      outEl.textContent = '请输入有效数值';
+      subEl.textContent = '额度与日均用量均需为非负数字';
+      return;
+    }
+    if (q < 0 || d < 0) {
+      outEl.textContent = '数值不可为负';
+      subEl.textContent = '请检查输入值';
+      return;
+    }
+    if (q === 0) {
+      outEl.textContent = '0 天';
+      subEl.textContent = '可用额度为 0 GB';
+      return;
+    }
+    if (d === 0) {
+      outEl.textContent = '无法估算';
+      subEl.textContent = '日均用量为 0 时无法根据零用量估算可用天数';
+      return;
+    }
+    const exact = q / d;
+    const full = Math.floor(exact);
+    outEl.textContent = `${full} 天`;
+    subEl.textContent = `连续估计 ${exact.toFixed(1)} 天 · 完整可用 ${full} 天（公式：Q / D）`;
+  }
+
+  qInput?.addEventListener('input', updateHomeCalc);
+  dInput?.addEventListener('input', updateHomeCalc);
+  document.querySelectorAll('.hq-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!qInput || !dInput) return;
+      qInput.value = (btn as HTMLElement).dataset.q || '10';
+      dInput.value = (btn as HTMLElement).dataset.d || '0.5';
+      updateHomeCalc();
+    });
+  });
+  resetBtn?.addEventListener('click', () => {
+    if (qInput && dInput) {
+      qInput.value = '10';
+      dInput.value = '0.5';
+      updateHomeCalc();
+    }
+  });
+</script>

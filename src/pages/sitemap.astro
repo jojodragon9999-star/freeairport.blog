@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import brandsData from '@data/brands/brands.json';
+import clientsData from '@data/compatibility/clients.json';
+
+const sections = [
+  {
+    title: '免费机场专题',
+    links: [
+      { label: '首页', href: '/' },
+      { label: '免费机场完整选择指南（S++）', href: '/free-airport/' },
+      { label: '长期免费计划判断', href: '/free-airport/long-term/' },
+      { label: '限时试用与到期指南（S+）', href: '/free-airport/trial/' },
+      { label: '免费额度管理', href: '/free-airport/quota/' },
+      { label: '免费服务风险与安全（S++）', href: '/free-airport/safety/' },
+      { label: '常见使用限制', href: '/free-airport/limitations/' },
+      { label: '到期与续费处理', href: '/free-airport/expiration/' },
+      { label: '付费替代方案', href: '/free-airport/alternatives/' },
+      { label: '免费 VPN 与机场区别', href: '/free-vpn/' },
+      { label: '免费工具导航', href: '/free-tools/' },
+    ],
+  },
+  {
+    title: '省钱、对比与研究',
+    links: [
+      { label: '低预算订阅指南（S+）', href: '/budget-airport/' },
+      { label: '月付套餐指南', href: '/budget-airport/monthly/' },
+      { label: '年付套餐指南', href: '/budget-airport/annual/' },
+      { label: '一次性不限时包', href: '/budget-airport/one-time/' },
+      { label: '低价与一元机场避坑', href: '/budget-airport/low-cost/' },
+      { label: '隐性成本清单', href: '/budget-airport/hidden-costs/' },
+      { label: '对比中心', href: '/compare/' },
+      { label: '免费与付费真实区别（S++）', href: '/compare/free-vs-paid/' },
+      { label: '月付与年付差异', href: '/compare/monthly-vs-annual/' },
+      { label: '一次性与周期流量对比', href: '/compare/quota-vs-time/' },
+      { label: '原创研究室', href: '/research/' },
+      { label: '免费权益条件观察', href: '/research/free-conditions/' },
+      { label: '机场流量成本研究（S++）', href: '/research/traffic-cost/' },
+      { label: '年付折算研究', href: '/research/annual-cost/' },
+      { label: '流量重置规则研究（S+）', href: '/research/quota-reset/' },
+      { label: '价格变化记录', href: '/research/price-history/' },
+      { label: '研究方法论', href: '/research/methodology/' },
+    ],
+  },
+  {
+    title: '8 项实用工具与知识栏目',
+    links: [
+      { label: '实用工具中心', href: '/tools/' },
+      { label: 'FreeAirport 免费额度计算器', href: '/tools/traffic-calculator/' },
+      { label: '月度流量预算器', href: '/tools/monthly-usage/' },
+      { label: '订阅真实成本计算器', href: '/tools/real-cost/' },
+      { label: '年付与月付比较器', href: '/tools/annual-vs-monthly/' },
+      { label: '套餐并排比较器', href: '/tools/plan-comparison/' },
+      { label: '免费条件检查器', href: '/tools/free-condition-checker/' },
+      { label: '客户端兼容性查询', href: '/tools/client-finder/' },
+      { label: '预算方案选择器', href: '/tools/budget-selector/' },
+      { label: '免费资源总览（S+）', href: '/free-resources/' },
+      { label: '免费软件与开源工具', href: '/software/' },
+      { label: 'AI 工具免费额度（S+）', href: '/ai-tools/' },
+      { label: 'AI 短剧与漫剧制作', href: '/ai-creation/' },
+      { label: '知识指南目录', href: '/guides/' },
+      { label: '专业术语词典', href: '/glossary/' },
+      { label: '常见问题 FAQ', href: '/faq/' },
+    ],
+  },
+  {
+    title: '信任、政策与客户端',
+    links: [
+      { label: '客户端知识中心（S+）', href: '/clients/' },
+      { label: 'Windows 客户端', href: '/clients/windows/' },
+      { label: 'macOS 客户端', href: '/clients/macos/' },
+      { label: 'Android 客户端', href: '/clients/android/' },
+      { label: 'iOS 客户端', href: '/clients/ios/' },
+      { label: 'Linux 客户端', href: '/clients/linux/' },
+      ...clientsData.map((c) => ({ label: `客户端：${c.name}`, href: `/clients/${c.slug}/` })),
+      { label: '关于本站', href: '/about/' },
+      { label: '联系站长', href: '/contact/' },
+      { label: '编辑政策', href: '/editorial-policy/' },
+      { label: '研究方法', href: '/methodology/' },
+      { label: '资料来源', href: '/sources/' },
+      { label: '商业与推广披露', href: '/disclosure/' },
+      { label: '隐私政策', href: '/privacy/' },
+      { label: '免责声明', href: '/disclaimer/' },
+      { label: '纠错入口', href: '/corrections/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="网站地图｜freeairport.blog 全部规范栏目与 34 家品牌索引 - 免费机场"
+  description="免费机场 FreeAirport 完整 HTML 网站地图：直达全部旗舰专题、8 项计算工具、客户端指南、免费资源与 34 家品牌档案。"
+  canonicalPath="/sitemap/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">网站地图</span>
+    </nav>
+    <div class="eyebrow">HTML Sitemap</div>
+    <h1>freeairport.blog 网站地图</h1>
+    <p class="section-lead" style="margin-bottom:28px;">
+      仅收录本站真实存在、返回正常状态的规范页面。机器可读索引请参阅 <a href="/sitemap-index.xml">/sitemap-index.xml</a>。
+    </p>
+
+    <div class="grid-2" style="margin-bottom:32px;">
+      {sections.map((sec) => (
+        <section class="ticket-card">
+          <h2 style="font-size:1.25rem;">{sec.title}</h2>
+          <ul style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px;">
+            {sec.links.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <section class="ticket-card">
+      <h2 style="font-size:1.25rem;">34 家机场品牌档案与可信云专项页</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        <a href="/brands/" class="badge badge-primary" style="text-decoration:none;">全部品牌数据库</a>
+        <a href="/brands/kexinyun/plans/" class="badge badge-primary" style="text-decoration:none;">可信云套餐明细</a>
+        <a href="/brands/kexinyun/coupon/" class="badge badge-primary" style="text-decoration:none;">可信云优惠码</a>
+        {brandsData.map((b) => (
+          <a href={`/brands/${b.slug}/`} style="font-size:0.88rem;padding:4px 10px;border:1px solid var(--color-border);border-radius:6px;text-decoration:none;color:var(--color-ink);">
+            {b.name}
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

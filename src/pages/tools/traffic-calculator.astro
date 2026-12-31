@@ -1,0 +1,168 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'FreeAirport 免费额度计算器',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    url: `${SITE_CONFIG.origin}/tools/traffic-calculator/`,
+  },
+];
+---
+
+<BaseLayout
+  title="FreeAirport 免费额度计算器｜流量可用天数估算工具 - 免费机场"
+  description="输入剩余流量额度 Q、日均用量 D 与可选剩余有效天数 E，实时计算连续估计天数与完整可用天数，支持 GB/GiB/TB/TiB 单位换算。"
+  canonicalPath="/tools/traffic-calculator/"
+  schemas={schemas}
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">免费额度计算器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 01 · 本站专属核心工具</div>
+    <h1>FreeAirport 免费额度计算器</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      根据剩余流量额度 <code>Q</code>、日均消耗 <code>D</code> 与可选剩余有效期 <code>E</code>，精确计算连续估计天数与完整可用天数。默认 10GB / 0.5GB = 20天 为示例估算。
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="ticket-card" id="tc-form" novalidate>
+        <div class="field-group" style="margin-bottom:16px;">
+          <label class="field-label" for="tc-q">剩余可用额度 Q</label>
+          <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+            <input id="tc-q" type="number" step="0.1" min="0" value="10" class="field-input" />
+            <select id="tc-qu" class="field-select" aria-label="额度单位">
+              <option value="GB">GB</option>
+              <option value="GiB">GiB</option>
+              <option value="TB">TB</option>
+              <option value="TiB">TiB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:16px;">
+          <label class="field-label" for="tc-d">日均流量消耗 D</label>
+          <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+            <input id="tc-d" type="number" step="0.1" min="0" value="0.5" class="field-input" />
+            <select id="tc-du" class="field-select" aria-label="日均单位">
+              <option value="GB">GB/天</option>
+              <option value="GiB">GiB/天</option>
+              <option value="TB">TB/天</option>
+              <option value="TiB">TiB/天</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:18px;">
+          <label class="field-label" for="tc-e">剩余有效天数 E（可选，不填表示不限制有效期）</label>
+          <input id="tc-e" type="number" step="1" min="0" placeholder="例如：30 或留空" class="field-input" />
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="tc-preset-60">代入 60GB / 2GB</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tc-preset-10">重置示例 (10GB / 0.5GB)</button>
+        </div>
+
+        <div id="tc-error" class="field-error" style="margin-top:12px;" role="alert"></div>
+      </form>
+
+      <div class="observatory-panel" style="margin:0;">
+        <div class="observatory-header">
+          <div>
+            <h2 class="observatory-title">实时计算结果（示例估算）</h2>
+            <div class="observatory-meta"><span>本地计算 · 公开公式</span></div>
+          </div>
+        </div>
+        <div class="observatory-body" aria-live="polite">
+          <div class="grid-2" style="gap:16px;margin-bottom:16px;">
+            <div>
+              <div class="meta-text" style="color:var(--chart-muted);">连续估计天数（Q / D）</div>
+              <div id="tc-out-cont" class="num-highlight" style="font-size:2rem;color:var(--chart-accent);">20.0 天</div>
+            </div>
+            <div>
+              <div class="meta-text" style="color:var(--chart-muted);">完整可用天数（受有效期约束）</div>
+              <div id="tc-out-full" class="num-highlight" style="font-size:2rem;color:var(--chart-green);">20 天</div>
+            </div>
+          </div>
+          <p id="tc-note" class="observatory-footnote" style="margin:0;">
+            公式：完整可用天数 = floor(Q / D)；存在有效期 E 时 = min(floor(Q / D), E)。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="ticket-card" style="margin-top:28px;">
+      <h2>公式与单位换算说明</h2>
+      <ul>
+        <li><strong>基础预计天数</strong>：<code>Q / D</code>（保留连续小数）。</li>
+        <li><strong>完整可用天数</strong>：<code>floor(Q / D)</code>；若存在剩余有效天数 <code>E</code>，则取 <code>min(floor(Q / D), E)</code>。</li>
+        <li><strong>单位标准</strong>：当额度与日均使用不同单位时，系统按十进制基准统一折算（<code>1 TB = 1000 GB</code>，<code>1 GiB ≈ 1.07374 GB</code>，<code>1 TiB ≈ 1099.5116 GB</code>）。</li>
+        <li><strong>异常边界</strong>：<code>Q = 0</code> 返回 0 天；<code>D = 0</code> 提示无法根据零用量估算；负数或空值均触发可访问错误提示。</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    import { calculateQuotaDays, type DataUnit } from '@lib/calculators/index';
+
+    const qEl = document.getElementById('tc-q') as HTMLInputElement;
+    const quEl = document.getElementById('tc-qu') as HTMLSelectElement;
+    const dEl = document.getElementById('tc-d') as HTMLInputElement;
+    const duEl = document.getElementById('tc-du') as HTMLSelectElement;
+    const eEl = document.getElementById('tc-e') as HTMLInputElement;
+    const errEl = document.getElementById('tc-error')!;
+    const contEl = document.getElementById('tc-out-cont')!;
+    const fullEl = document.getElementById('tc-out-full')!;
+    const noteEl = document.getElementById('tc-note')!;
+
+    function run() {
+      const q = qEl.value.trim() === '' ? Number.NaN : Number(qEl.value);
+      const d = dEl.value.trim() === '' ? Number.NaN : Number(dEl.value);
+      const e = eEl.value.trim() === '' ? null : Number(eEl.value);
+      const res = calculateQuotaDays({
+        remainingQuota: q,
+        dailyUsage: d,
+        remainingValidDays: e,
+        quotaUnit: quEl.value as DataUnit,
+        dailyUnit: duEl.value as DataUnit,
+      });
+
+      if (!res.valid) {
+        errEl.textContent = res.error || '输入无效';
+        contEl.textContent = '—';
+        fullEl.textContent = '—';
+        return;
+      }
+
+      errEl.textContent = '';
+      contEl.textContent = `${res.continuousDays!.toFixed(2)} 天`;
+      fullEl.textContent = `${res.effectiveFullDays} 天`;
+      noteEl.textContent = `${res.assumptionNote}${res.cappedByExpiry ? ` 注意：受限于剩余有效期 ${e} 天，额度未耗尽前即会到期。` : ''}`;
+    }
+
+    [qEl, quEl, dEl, duEl, eEl].forEach((el) => el.addEventListener('input', run));
+    document.getElementById('tc-preset-60')?.addEventListener('click', () => {
+      qEl.value = '60';
+      quEl.value = 'GB';
+      dEl.value = '2';
+      duEl.value = 'GB';
+      eEl.value = '30';
+      run();
+    });
+    document.getElementById('tc-preset-10')?.addEventListener('click', () => {
+      qEl.value = '10';
+      quEl.value = 'GB';
+      dEl.value = '0.5';
+      duEl.value = 'GB';
+      eEl.value = '';
+      run();
+    });
+    run();
+  </script>
+</BaseLayout>

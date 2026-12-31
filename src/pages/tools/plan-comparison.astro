@@ -1,0 +1,164 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import plansData from '@data/plans/plans.json';
+import brandsData from '@data/brands/brands.json';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<BaseLayout
+  title="套餐与品牌并排比较器｜实付价格、月均折算与重置规则透明对照 - 免费机场"
+  description="选择 2 至 4 个套餐或品牌并排对比实际价格、折算月均、流量额度、重置规则、设备条件、来源与单位流量成本。"
+  canonicalPath="/tools/plan-comparison/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">套餐并排比较器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 05 · 多套餐与品牌并排比较</div>
+    <h1>套餐与品牌并排比较器（2 至 4 项）</h1>
+    <p class="section-lead" style="margin-bottom:20px;">
+      勾选 2 至 4 个已核验套餐即时对比；也可从 <a href="/brands/">34 家品牌数据库</a> 勾选任意品牌一键带入下方品牌并排对照表。
+    </p>
+
+    <!-- 从 /brands/?brands=... 带入的品牌并排对比区 -->
+    <section id="brand-compare-section" style="display:none;margin-bottom:28px;">
+      <div class="ticket-card ticket-card-perforated">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:1.25rem;">已选品牌并排对照</h2>
+          <a href="/brands/" class="btn btn-secondary btn-sm">返回品牌库重新勾选</a>
+        </div>
+        <div class="table-wrap" id="brand-compare-table" style="margin:0;"></div>
+      </div>
+    </section>
+
+    <div class="ticket-card" style="margin-bottom:22px;">
+      <div style="font-weight:700;margin-bottom:10px;">选择要比较的套餐（最多 4 项）：</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;" id="pc-checkboxes">
+        {plansData.map((p, idx) => (
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--color-border-strong);border-radius:8px;cursor:pointer;background:var(--color-background);">
+            <input type="checkbox" value={p.planId} checked={idx < 3} data-plan-cb />
+            <span>{p.brandName} · {p.name}（{p.actualPriceCny}元）</span>
+          </label>
+        ))}
+      </div>
+      <div id="pc-msg" class="meta-text" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="table-wrap" id="pc-table-wrap" aria-live="polite"></div>
+  </div>
+
+  <script define:vars={{ plansData, brandsData, enableAff: SITE_CONFIG.enableAffiliateLinks }}>
+    // 1. Render brand-level comparison if ?brands=... is present
+    const params = new URLSearchParams(window.location.search);
+    const brandSlugs = (params.get('brands') || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+
+    if (brandSlugs.length > 0) {
+      const selectedBrands = brandsData.filter((b) => brandSlugs.includes(b.slug));
+      const sec = document.getElementById('brand-compare-section');
+      const tbl = document.getElementById('brand-compare-table');
+      if (selectedBrands.length > 0 && sec && tbl) {
+        sec.style.display = '';
+        const bRows = [
+          ['展示分组', (b) => (b.businessGroup === 'primary_featured' ? '主推重点' : b.businessGroup === 'tier1_featured' ? '第一展示组' : '品牌库收录')],
+          ['服务属性', () => '付费订阅服务（非永久免费）'],
+          ['已录入套餐数', (b) => (b.plans.length > 0 ? `${b.plans.length} 档完整套餐` : '实时价格见官网注册页')],
+          ['计费周期', (b) => (b.billingCycles.length ? b.billingCycles.join(' / ') : '以官网实时页面为准')],
+          ['流量与重置', (b) => b.resetPolicy || '以官网实时页面为准'],
+          ['支付方式', (b) => (b.paymentMethods.length ? b.paymentMethods.join('、') : '以官网实时页面为准')],
+          ['优惠码记录', (b) => b.coupon || '无'],
+          [
+            '注册入口（含推广披露）',
+            (b) =>
+              enableAff
+                ? `<a href="${b.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">前往 ${b.name} 注册 ↗</a>`
+                : '推广入口已关闭',
+          ],
+        ];
+        tbl.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌维度</th>
+                ${selectedBrands.map((b) => `<th><a href="/brands/${b.slug}/">${b.name}</a></th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${bRows
+                .map(
+                  ([label, fn]) => `
+                  <tr>
+                    <th>${label}</th>
+                    ${selectedBrands.map((b) => `<td>${fn(b)}</td>`).join('')}
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>`;
+      }
+    }
+
+    // 2. Render plan-level comparison
+    const cbs = Array.from(document.querySelectorAll('[data-plan-cb]'));
+    const msgEl = document.getElementById('pc-msg');
+    const wrapEl = document.getElementById('pc-table-wrap');
+
+    function render() {
+      const selectedIds = cbs.filter((c) => c.checked).map((c) => c.value);
+      if (selectedIds.length < 2 || selectedIds.length > 4) {
+        if (msgEl) msgEl.textContent = '请保持勾选 2 至 4 个套餐进行并排比较。';
+      } else if (msgEl) {
+        msgEl.textContent = `正在并排对比 ${selectedIds.length} 个套餐：`;
+      }
+
+      const items = plansData.filter((p) => selectedIds.includes(p.planId)).slice(0, 4);
+      if (!items.length || !wrapEl) return;
+
+      const rows = [
+        ['所属品牌', (p) => p.brandName],
+        ['一次实付价格', (p) => `${p.actualPriceCny} 元`],
+        ['折合月均成本', (p) => (p.coverageMonths ? `${(p.actualPriceCny / p.coverageMonths).toFixed(2)} 元/月` : '一次性总包（不按月折算）')],
+        ['付款周期', (p) => (p.billingCycle === 'annual' ? '年付（一次付清）' : p.billingCycle === 'one_time' ? '一次性不限时' : '月付')],
+        ['流量额度', (p) => (p.billingCycle === 'one_time' ? `总流量 ${p.totalQuotaGB}GB` : `每月 ${p.monthlyQuotaGB}GB`)],
+        [
+          '名义单位流量成本',
+          (p) => {
+            if (p.billingCycle === 'one_time') return `${(p.actualPriceCny / p.totalQuotaGB).toFixed(4)} 元/GB`;
+            return `${(p.actualPriceCny / p.coverageMonths / p.monthlyQuotaGB).toFixed(4)} 元/GB`;
+          },
+        ],
+        ['重置规则', (p) => p.resetPolicy],
+        ['设备限制', (p) => p.deviceLimit || '以官网为准'],
+        ['资料来源与状态', (p) => `${p.claimSource}（${p.evidenceStatus}）`],
+      ];
+
+      wrapEl.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>比较维度</th>
+              ${items.map((p) => `<th>${p.brandName} · ${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                ([label, fn]) => `
+                <tr>
+                  <th>${label}</th>
+                  ${items.map((p) => `<td class="tabular">${fn(p)}</td>`).join('')}
+                </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`;
+    }
+
+    cbs.forEach((cb) => cb.addEventListener('change', render));
+    render();
+  </script>
+</BaseLayout>

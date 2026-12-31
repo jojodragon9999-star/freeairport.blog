@@ -1,0 +1,138 @@
+---
+import { SITE_CONFIG } from '@data/site';
+import SiteHeader from '@components/navigation/SiteHeader.astro';
+import SiteFooter from '@components/navigation/SiteFooter.astro';
+import StructuredData from '@components/seo/StructuredData.astro';
+
+import '@styles/tokens.css';
+import '@styles/base.css';
+import '@styles/typography.css';
+import '@styles/components.css';
+import '@styles/homepage.css';
+import '@styles/article.css';
+import '@styles/charts.css';
+import '@styles/responsive.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title = SITE_CONFIG.defaultTitle,
+  description = SITE_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  schemas = [],
+  ogType = 'website',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.origin).toString();
+const ogImageUrl = new URL('/og-default.png', SITE_CONFIG.origin).toString();
+const shouldNoindex = noindex || SITE_CONFIG.publishMode === 'private_review_package';
+
+const hasExplicitBreadcrumb = schemas.some((s) => s['@type'] === 'BreadcrumbList');
+const SEGMENT_LABELS: Record<string, string> = {
+  brands: '机场品牌库',
+  tools: '实用工具',
+  clients: '客户端知识中心',
+  research: '原创研究室',
+  sitemap: '网站地图',
+};
+
+let autoBreadcrumbSchema: Record<string, unknown> | null = null;
+if (!hasExplicitBreadcrumb && canonicalPath !== '/' && !canonicalPath.includes('404')) {
+  const segs = canonicalPath.split('/').filter(Boolean);
+  const items: Array<Record<string, unknown>> = [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.origin}/` },
+  ];
+  let accPath = '';
+  segs.forEach((seg, idx) => {
+    accPath += `/${seg}`;
+    const isLast = idx === segs.length - 1;
+    const label = isLast ? title.split('｜')[0].split(' - ')[0].trim() : SEGMENT_LABELS[seg] || seg;
+    items.push({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: label,
+      item: `${SITE_CONFIG.origin}${accPath}/`,
+    });
+  });
+  autoBreadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items,
+  };
+}
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: `${SITE_CONFIG.brandCn} (${SITE_CONFIG.brandEn})`,
+    alternateName: ['免费机场', 'FreeAirport', 'FA'],
+    url: `${SITE_CONFIG.origin}/`,
+    logo: new URL('/brand/logo-icon.svg', SITE_CONFIG.origin).toString(),
+  },
+  ...(autoBreadcrumbSchema ? [autoBreadcrumbSchema] : []),
+  ...schemas,
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={`${SITE_CONFIG.brandCn} FreeAirport`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <StructuredData schemas={baseSchemas} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+    <SiteHeader />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <SiteFooter />
+    <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="返回顶部" data-pagefind-ignore>
+      ↑
+    </button>
+    <script>
+      const btt = document.getElementById('back-to-top-btn');
+      if (btt) {
+        window.addEventListener('scroll', () => {
+          btt.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+        btt.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    </script>
+  </body>
+</html>

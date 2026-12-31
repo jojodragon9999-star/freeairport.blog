@@ -1,0 +1,14 @@
+# FreeAirport (免费机场) — https://freeairport.blog/
+
+> 独立第三方中文知识门户：聚焦免费权益条件透明化、免费额度计算、订阅真实成本研究与客户端兼容性知识。
+
+## 核心栏目
+- [免费机场完整选择指南](https://freeairport.blog/free-airport/): 区分长期免费、限时试用、额度限制与替代方案。
+- [免费机场与付费机场对比](https://freeairport.blog/compare/free-vs-paid/): 条件、成本、流量与证据层级拆解。
+- [机场流量成本研究](https://freeairport.blog/research/traffic-cost/): 月付、年付、一次性流量包标准化单位成本研究。
+- [免费额度计算器](https://freeairport.blog/tools/traffic-calculator/): 根据剩余额度、日均用量与有效期估算可用天数。
+- [34家机场品牌数据库](https://freeairport.blog/brands/): 结构化品牌档案、资料完整度与冲突披露。
+- [可信云专题档案](https://freeairport.blog/brands/kexinyun/): 年费小礼包96元/年(60GB/月)等6个套餐资料与核验状态。
+- [客户端知识中心](https://freeairport.blog/clients/): Windows、macOS、Android、iOS、Linux 客户端兼容性与官方入口。
+- [免费资源与AI工具](https://freeairport.blog/free-resources/): 免费软件、开源项目、免费授权素材与AI免费额度指南。
+- [研究方法与来源](https://freeairport.blog/methodology/): 数据分级、计算公式、推广披露与独立性原则。

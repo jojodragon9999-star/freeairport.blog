@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ObservatoryBarChart from '@components/charts/ObservatoryBarChart.astro';
+import studiesData from '@data/research/studies.json';
+import brandsData from '@data/brands/brands.json';
+import { calculateTransparencyScore } from '@lib/calculators/index';
+import type { Brand } from '@lib/validation/schemas';
+
+const brands = brandsData as Brand[];
+const fullCount = brands.filter((b) => calculateTransparencyScore(b).percent === 100).length;
+const partialCount = brands.length - fullCount;
+
+const transparencyChart = [
+  {
+    label: '完整披露 8/8 字段（可信云）',
+    value: fullCount,
+    displayValue: `${fullCount} 家 (100%)`,
+    subLabel: '含价格/周期/流量/刷新/设备/支付/来源/复核日',
+    color: 'green' as const,
+  },
+  {
+    label: '基础收录 2/8 字段（待补原文）',
+    value: partialCount,
+    displayValue: `${partialCount} 家 (25%)`,
+    subLabel: '仅具备来源编号与复核日期，套餐待补充',
+    color: 'amber' as const,
+  },
+];
+---
+
+<BaseLayout
+  title="原创研究室｜免费权益观察、流量成本与信息透明度研究 - 免费机场"
+  description="免费机场 FreeAirport 原创研究室：8 项可复现独立研究，涵盖免费条件观察、订阅真实成本、年付折算、流量重置规则、价格变更档案与信息透明度评分。"
+  canonicalPath="/research/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">原创研究室</span>
+    </nav>
+
+    <header class="section-header">
+      <div>
+        <div class="eyebrow">Original Research Observatory</div>
+        <h1>FreeAirport 原创研究室</h1>
+        <p class="section-lead">
+          所有研究严格分离<strong>品牌声明</strong>、<strong>公式计算</strong>、<strong>情景演算</strong>与<strong>实测证据</strong>。无历史数据时隐藏趋势图，无授权测速环境时绝不生成模拟延迟曲线。
+        </p>
+      </div>
+      <a href="/research/methodology/" class="btn btn-secondary btn-sm">查看研究方法论 →</a>
+    </header>
+
+    <ObservatoryBarChart
+      title="研究 07｜34 家收录品牌信息披露完整度分布"
+      unit="品牌数量（家）"
+      dataTag="字段统计"
+      source="src/data/brands/brands.json（2026-12-31 基线）"
+      sampleSize="34 家已收录品牌"
+      date="2026-12-31"
+      formulaNote="信息透明度得分 = 已披露有效字段数 / 8 × 100%。"
+      limitation="信息透明度仅衡量资料披露完整性，与节点速度、稳定性或服务质量无关。"
+      data={transparencyChart}
+    />
+
+    <div class="grid-2" style="margin-top:28px;">
+      {studiesData.studies.map((s) => (
+        <article class="ticket-card ticket-card-perforated">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="mono" style="font-weight:800;color:var(--color-primary-text);">{s.studyId}</span>
+            <span class="badge badge-neutral">方法论 {studiesData.methodologyVersion}</span>
+          </div>
+          <h2 style="font-size:1.25rem;margin-bottom:8px;">
+            <a href={`/research/${s.slug}/`} style="color:var(--color-ink);text-decoration:none;">{s.title}</a>
+          </h2>
+          <p class="meta-text"><strong>研究问题：</strong>{s.question}</p>
+          <p class="meta-text" style="font-size:0.86rem;"><strong>样本范围：</strong>{s.sampleScope}</p>
+          <p class="meta-text" style="font-size:0.84rem;"><strong>局限说明：</strong>{s.limitations}</p>
+          <div class="ticket-stub">
+            <span class="meta-text" style="font-size:0.78rem;">更新：{studiesData.updatedAt}</span>
+            <a href={`/research/${s.slug}/`} style="font-weight:700;">阅读完整研究 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,539 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroAirplane from '@components/homepage/HeroAirplane.astro';
+import EditorialIllustration from '@components/brand/EditorialIllustration.astro';
+import HomeQuotaCalculator from '@components/tools/HomeQuotaCalculator.astro';
+import HomeBudgetSelector from '@components/tools/HomeBudgetSelector.astro';
+import AffiliateLink from '@components/disclosure/AffiliateLink.astro';
+import { SITE_CONFIG } from '@data/site';
+import brandsData from '@data/brands/brands.json';
+import freeRightsData from '@data/resources/free-rights.json';
+import clientsData from '@data/compatibility/clients.json';
+
+const totalBrands = brandsData.length;
+const kexinyun = brandsData.find((b) => b.slug === 'kexinyun')!;
+const tier1Brands = brandsData.filter((b) => b.businessGroup === 'tier1_featured');
+const verifiedFreeAirports = freeRightsData.filter((r) => r.resourceType === 'free_airport');
+
+const homeFaqs = [
+  {
+    q: '免费机场是否真的免费？',
+    a: '需要拆分条件判断：部分“免费”属于限时试用、邀请返佣、低额度周期免费或要求绑定付款方式的试用。只有无付费门槛且明确来源的计划才符合免费定义，当前本站已核验资料中暂无长期免费机场服务记录。',
+  },
+  {
+    q: '限时试用与长期免费有什么区别？',
+    a: '限时试用有明确截止时间（如 24 小时、3 天或 7 天），到期后自动停用或转入付费；长期免费则没有短期体验截止日，但通常伴随周期流量上限、速度限制或随时变更条款的可能。',
+  },
+  {
+    q: '免费额度用完会怎样？',
+    a: '一般会出现三种处理方式：立即断流等待下一周期重置、降速至极低带宽，或引导升级付费订阅。在开始使用前应核对重置规则（自然月、每 30 天还是一次性额度）。',
+  },
+  {
+    q: '60GB 流量够用多久？',
+    a: '取决于每日用量与节点倍率。按 1x 倍率计算：日均 0.5GB 可用 120 天（受单月周期限制仍按月重置）；日均 2GB 恰好可用 30 天；若频繁观看高清视频达 4GB/天，则约 15 天耗尽。',
+  },
+  {
+    q: '年付 96 元是否可以每月支付 8 元？',
+    a: '不可以。以可信云年费小礼包为例，96 元/年是一次性支付 96 元覆盖 12 个月，每月提供 60GB（折合月均 8 元/月），并非支持每月单独支付 8 元，也不是全年合计只有 60GB。',
+  },
+  {
+    q: '不限时流量是否等于无限流量？',
+    a: '完全不同。“不限时”指没有月度过期日，但总流量有固定上限（例如 50 元一次性 50GB），用完即止，且不按月刷新。',
+  },
+  {
+    q: '如何判断免费计划的使用限制？',
+    a: '可使用本站免费条件检查器，逐项核对 7 项指标：是否收费、是否绑定付款方式、是否限时、是否有额度上限、是否自动续费、是否有身份资格要求，以及是否存在可核查的官方条款来源。',
+  },
+];
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${SITE_CONFIG.brandCn} (${SITE_CONFIG.brandEn})`,
+    url: `${SITE_CONFIG.origin}/`,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={SITE_CONFIG.defaultTitle}
+  description={SITE_CONFIG.defaultDescription}
+  canonicalPath="/"
+  schemas={homeSchemas}
+>
+  <!-- 模块 02｜原创 Hero -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">FREE FLIGHT · 独立第三方中文知识门户</div>
+        <h1 class="hero-title">
+          免费额度，<br />
+          <span class="accent-mark">够用多久？</span>
+        </h1>
+        <p class="hero-subtitle">
+          {SITE_CONFIG.heroSubtitle}
+        </p>
+        <div class="hero-actions">
+          <a href="#home-calculator" class="btn btn-primary">估算可用天数</a>
+          <a href="/free-airport/" class="btn btn-secondary">阅读免费指南</a>
+        </div>
+        <div class="hero-meta-strip">
+          <span><strong>看懂免费条件</strong>，算清真实成本</span>
+          <span>已收录 <strong>{totalBrands}</strong> 家品牌档案</span>
+          <span><strong>8</strong> 项本地计算工具</span>
+          <span>最近核验：{SITE_CONFIG.lastReviewedAt}</span>
+        </div>
+      </div>
+
+      <HeroAirplane />
+    </div>
+  </section>
+
+  <!-- 模块 03｜首页深海军蓝流量计算器 -->
+  <HomeQuotaCalculator />
+
+  <!-- 模块 04｜免费机场指南 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 04 · 免费机场指南</div>
+          <h2>先分清免费类型，再决定是否投入时间</h2>
+          <p class="section-lead">
+            同样标着“免费”，长期免费、限时试用与到期自动续费的真实成本完全不同。点击下方航空票据入口直达深度专题。
+          </p>
+        </div>
+        <a href="/free-airport/" class="btn btn-secondary btn-sm">查看全部免费指南 →</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="ticket-card ticket-card-perforated">
+          <EditorialIllustration type="calendar" />
+          <h3 style="margin-top:14px;">长期免费</h3>
+          <p class="meta-text">
+            核对长期免费计划的额度重置、速度上限与条款变更风险，识别真正可持续的免费开源与公共资源。
+          </p>
+          <div class="ticket-stub">
+            <span class="badge badge-success">周期核验</span>
+            <a href="/free-airport/long-term/" style="font-weight:700;">阅读长期免费判断 →</a>
+          </div>
+        </article>
+
+        <article class="ticket-card ticket-card-perforated">
+          <EditorialIllustration type="stopwatch" />
+          <h3 style="margin-top:14px;">限时试用</h3>
+          <p class="meta-text">
+            拆解 24 小时、3 天、7 天试用门槛，区分真正 0 元试用与需要绑卡或小额付款的“付费试用”。
+          </p>
+          <div class="ticket-stub">
+            <span class="badge badge-warning">期限核对</span>
+            <a href="/free-airport/trial/" style="font-weight:700;">查看试用规则指南 →</a>
+          </div>
+        </article>
+
+        <article class="ticket-card ticket-card-perforated">
+          <EditorialIllustration type="clipboard" />
+          <h3 style="margin-top:14px;">到期与续费</h3>
+          <p class="meta-text">
+            弄清额度耗尽、周期刷新、自动扣费与原价续费规则，避免试用结束后产生意外支出。
+          </p>
+          <div class="ticket-stub">
+            <span class="badge badge-primary">避坑清单</span>
+            <a href="/free-airport/expiration/" style="font-weight:700;">查看到期处理说明 →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-4" style="margin-top:20px;">
+        <a href="/tools/free-condition-checker/" class="ticket-card" style="text-decoration:none;padding:18px;">
+          <strong style="color:var(--color-ink);display:block;margin-bottom:4px;">免费条件识别 →</strong>
+          <span class="meta-text">7项指标一键判定免费真实属性</span>
+        </a>
+        <a href="/free-airport/quota/" class="ticket-card" style="text-decoration:none;padding:18px;">
+          <strong style="color:var(--color-ink);display:block;margin-bottom:4px;">免费额度管理 →</strong>
+          <span class="meta-text">自然月、30天与流量倍率控制</span>
+        </a>
+        <a href="/free-airport/safety/" class="ticket-card" style="text-decoration:none;padding:18px;">
+          <strong style="color:var(--color-ink);display:block;margin-bottom:4px;">免费服务风险 →</strong>
+          <span class="meta-text">隐私边界、日志与共享账号风险</span>
+        </a>
+        <a href="/free-airport/alternatives/" class="ticket-card" style="text-decoration:none;padding:18px;">
+          <strong style="color:var(--color-ink);display:block;margin-bottom:4px;">付费替代方案 →</strong>
+          <span class="meta-text">低预算用户如何透明对比付费套餐</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 05｜免费权益查询 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 05 · 免费权益查询数据库</div>
+          <h2>严格区分已核验免费权益与未核验传闻</h2>
+          <p class="section-lead">
+            本站禁止将付费机场填入免费名单，亦不提供来源不明的共享账号或未经授权资源。
+          </p>
+        </div>
+        <a href="/research/free-conditions/" class="btn btn-secondary btn-sm">查看免费权益观察 →</a>
+      </div>
+
+      {verifiedFreeAirports.length === 0 && (
+        <div class="disclosure-banner">
+          <strong>免费机场服务实时核验状态：暂无已核验的长期免费机场服务记录（0 条）。</strong><br />
+          当前授权资料中不存在通过来源与条款核验的长期免费机场。本站不会为了迎合域名而虚构免费机场，也不会将可信云等付费服务标为永久免费。下方展示的是已核验的开源客户端、免费软件与公共资源权益。
+        </div>
+      )}
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>提供方 / 项目</th>
+              <th>免费类型</th>
+              <th>额度 / 期限</th>
+              <th>需付款信息</th>
+              <th>资格与商用边界</th>
+              <th>最后核验</th>
+            </tr>
+          </thead>
+          <tbody>
+            {freeRightsData.slice(0, 6).map((item) => (
+              <tr>
+                <td>
+                  <strong>{item.provider}</strong><br />
+                  <span class="meta-text" style="font-size:0.78rem;">{item.license}</span>
+                </td>
+                <td><span class="badge badge-success">{item.freeType}</span></td>
+                <td>{item.quota || '开源无流量额度限制'}</td>
+                <td>{item.paymentMethodRequired ? '需要' : '不需要'}</td>
+                <td>{item.eligibility}</td>
+                <td class="tabular">{item.checkedAt}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 06｜原创研究室 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 06 · 原创研究室</div>
+          <h2>把模糊的营销口号，还原成可复现的算术公式</h2>
+        </div>
+        <a href="/research/" class="btn btn-secondary btn-sm">进入原创研究室 →</a>
+      </div>
+
+      <div class="ruler-feature">
+        <div>
+          <span class="badge badge-primary" style="margin-bottom:10px;">重点研究入口</span>
+          <h3>年付折算，怎么算？</h3>
+          <p class="meta-text">
+            年付套餐的月均价由“一次实际支付总额 ÷ 覆盖月份”得出。例如可信云年费小礼包需<strong>一次支付 96 元</strong>，覆盖 12 个月且每月提供 60GB，折合月均 8 元/月——但资金占用与提前停用成本与真正“8 元月付”完全不同。
+          </p>
+          <div class="formula-banner tabular" style="margin-block:18px;">
+            <span>96 元 ÷ 12 个月 = 8 元/月</span>
+            <span style="font-size:0.84rem;color:#FFB496;">一次支付 96 元 · 每月 60GB</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/research/annual-cost/" class="btn btn-primary btn-sm">阅读年付折算研究</a>
+            <a href="/tools/annual-vs-monthly/" class="btn btn-secondary btn-sm">打开年付 vs 月付比较器</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+          <EditorialIllustration type="ruler" size={96} />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
+            <a href="/research/traffic-cost/" class="ticket-card" style="padding:14px;text-decoration:none;">
+              <strong style="font-size:0.9rem;color:var(--color-ink);">流量单位成本 →</strong>
+            </a>
+            <a href="/research/quota-reset/" class="ticket-card" style="padding:14px;text-decoration:none;">
+              <strong style="font-size:0.9rem;color:var(--color-ink);">免费额度重置规则 →</strong>
+            </a>
+            <a href="/compare/monthly-vs-annual/" class="ticket-card" style="padding:14px;text-decoration:none;">
+              <strong style="font-size:0.9rem;color:var(--color-ink);">月付与年付差异 →</strong>
+            </a>
+            <a href="/compare/quota-vs-time/" class="ticket-card" style="padding:14px;text-decoration:none;">
+              <strong style="font-size:0.9rem;color:var(--color-ink);">一次性与周期流量 →</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 07｜重点付费替代方案 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 07 · 付费方案参考</div>
+          <h2>免费不够用时的付费替代方案参考</h2>
+          <p class="section-lead">
+            以下为本站商业展示配置顺序（非综合性能排名）。所有套餐均为付费服务，推广入口均明示佣金披露。
+          </p>
+        </div>
+        <a href="/disclosure/" class="meta-text">查看商业与推广披露 →</a>
+      </div>
+
+      <!-- 主推品牌：可信云 -->
+      <div class="kexinyun-spotlight" style="margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="brand-avatar brand-avatar-orange" aria-hidden="true">可信</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 style="margin:0;">{kexinyun.name}</h3>
+                <span class="badge badge-primary">全站重点推荐</span>
+                <span class="badge badge-neutral">付费服务（非免费机场）</span>
+              </div>
+              <p class="meta-text" style="margin:4px 0 0;">
+                资料声明：2024 年运营 · 支付宝/微信/USDT · 全 IEPL 专线（另有部分 IPLC 表述）· 不限设备
+              </p>
+            </div>
+          </div>
+          <AffiliateLink href={kexinyun.affiliateUrl} brandName={kexinyun.name} label="前往可信云查看套餐" />
+        </div>
+
+        <div class="grid-4" style="margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--color-border-strong);">
+          <div>
+            <div class="meta-text">年费小礼包（一次实付）</div>
+            <div class="num-highlight" style="font-size:1.5rem;color:var(--color-primary-text);">96 元 / 年</div>
+          </div>
+          <div>
+            <div class="meta-text">每月流量额度</div>
+            <div class="num-highlight" style="font-size:1.5rem;">60 GB / 月</div>
+          </div>
+          <div>
+            <div class="meta-text">折合月均成本</div>
+            <div class="num-highlight" style="font-size:1.5rem;">8 元 / 月</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <a href="/brands/kexinyun/" class="btn btn-navy btn-sm">可信云专题档案</a>
+            <a href="/brands/kexinyun/plans/" class="btn btn-secondary btn-sm">查看全部 6 档套餐</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第一展示组：暮光加速、微风网络、飞猫云、大佬云 -->
+      <div class="grid-4">
+        {tier1Brands.map((b) => (
+          <article class="ticket-card" style="padding:20px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <div class="brand-avatar" aria-hidden="true">{b.name.slice(0, 2)}</div>
+              <div>
+                <h3 style="margin:0;font-size:1.08rem;">{b.name}</h3>
+                <span class="badge badge-success" style="margin-top:4px;">第一展示组</span>
+              </div>
+            </div>
+            <p class="meta-text" style="font-size:0.86rem;min-height:42px;">
+              付费代理订阅服务品牌，点击下方按钮直达官网注册或查看独立品牌档案。
+            </p>
+            <div style="margin-top:10px;">
+              <AffiliateLink
+                href={b.affiliateUrl}
+                brandName={b.name}
+                label={`前往 ${b.name} 注册`}
+                className="btn btn-primary btn-sm"
+                showInlineDisclosure={false}
+              />
+            </div>
+            <div class="ticket-stub">
+              <span class="meta-text" style="font-size:0.74rem;">含推广链接</span>
+              <a href={`/brands/${b.slug}/`} style="font-weight:700;font-size:0.88rem;">查看品牌档案 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 08｜34家品牌数据库 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 08 · 全量品牌数据库</div>
+          <h2>全部 {totalBrands} 家机场品牌结构化档案</h2>
+          <p class="section-lead">
+            支持按名称搜索、数据状态筛选与信息透明度查看。资料缺失的品牌如实标注待补充，绝不编造价格或测速结论。
+          </p>
+        </div>
+        <a href="/brands/" class="btn btn-primary">查看全部 {totalBrands} 家品牌数据库 →</a>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        {brandsData.slice(0, 18).map((b) => (
+          <a
+            href={`/brands/${b.slug}/`}
+            style="padding:8px 14px;background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:8px;text-decoration:none;color:var(--color-ink);font-size:0.88rem;font-weight:600;"
+          >
+            {String(b.displayPriority).padStart(2, '0')} {b.name}
+          </a>
+        ))}
+        <a
+          href="/brands/"
+          style="padding:8px 14px;background:var(--color-surface-soft);border:1px solid var(--color-primary);border-radius:8px;text-decoration:none;color:var(--color-primary-text);font-size:0.88rem;font-weight:700;"
+        >
+          + 查看其余 {totalBrands - 18} 家品牌 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 09｜预算选择器 -->
+  <HomeBudgetSelector />
+
+  <!-- 模块 10｜客户端知识中心 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 10 · 客户端知识中心</div>
+          <h2>按操作系统查找开源与官方代理客户端</h2>
+          <p class="section-lead">
+            仅提供官方 GitHub 仓库或应用商店入口，不分发来源不明的安装包，明确标注开源许可证与付费买断性质。
+          </p>
+        </div>
+        <a href="/clients/" class="btn btn-secondary btn-sm">进入客户端中心 →</a>
+      </div>
+
+      <div class="grid-3">
+        {[
+          { label: 'Windows', href: '/clients/windows/', desc: 'Clash Verge Rev、v2rayN、FlClash、sing-box' },
+          { label: 'macOS', href: '/clients/macos/', desc: 'Apple Silicon / Intel 兼容与开源客户端核对' },
+          { label: 'Android', href: '/clients/android/', desc: 'v2rayNG、FlClash、sing-box 官方 APK 渠道' },
+          { label: 'iOS / iPadOS', href: '/clients/ios/', desc: '区分付费买断（Shadowrocket）与开源方案，警惕共享 ID 风险' },
+          { label: 'Linux', href: '/clients/linux/', desc: '桌面图形端与 sing-box 命令行内核' },
+          { label: '兼容性查询工具', href: '/tools/client-finder/', desc: `快速检索全部 ${clientsData.length} 款已收录客户端` },
+        ].map((item) => (
+          <a href={item.href} class="ticket-card" style="text-decoration:none;padding:20px;">
+            <h3 style="margin:0 0 6px;font-size:1.1rem;">{item.label}</h3>
+            <p class="meta-text" style="margin:0;">{item.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 11｜免费资源与AI工具 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 11 · 免费资源、开源软件与 AI 工具集群</div>
+          <h2>不止于网络代理：一站查清免费软件、AI 额度与商用许可</h2>
+        </div>
+        <a href="/free-resources/" class="btn btn-secondary btn-sm">浏览免费资源总览 →</a>
+      </div>
+
+      <div class="grid-4">
+        <a href="/software/" class="ticket-card" style="text-decoration:none;">
+          <h3>免费软件与开源工具</h3>
+          <p class="meta-text">按文件、办公、PDF、音视频、开发与备份 11 类任务整理的免费开源工具。</p>
+        </a>
+        <a href="/ai-tools/" class="ticket-card" style="text-decoration:none;">
+          <h3>AI 工具免费额度</h3>
+          <p class="meta-text">拆解 AI 写作、绘图、视频、编程的网页版、应用订阅与 API 免费层级差异。</p>
+        </a>
+        <a href="/ai-creation/" class="ticket-card" style="text-decoration:none;">
+          <h3>AI 短剧与漫剧制作</h3>
+          <p class="meta-text">从剧本、分镜、配音、剪辑到版权授权与预算控制的合规原创流程。</p>
+        </a>
+        <a href="/free-resources/materials/" class="ticket-card" style="text-decoration:none;">
+          <h3>免费素材与公共服务</h3>
+          <p class="meta-text">严格区分免费下载、开源与可商用许可，规避素材侵权风险。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 12｜精选知识与最新更新 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 12 · 精选旗舰专题与真实更新记录</div>
+          <h2>核心深度学习专题</h2>
+          <p class="section-lead">所有日期均为真实建档与核验时间，不随构建时间伪造更新日期。</p>
+        </div>
+        <a href="/guides/" class="btn btn-secondary btn-sm">查看全部指南 →</a>
+      </div>
+
+      <div class="grid-3">
+        {[
+          {
+            level: 'S++',
+            title: '免费机场完整选择指南',
+            href: '/free-airport/',
+            desc: '系统拆解长期免费、限时试用、额度重置、隐私限制与低成本替代决策框架。',
+            date: '2026-12-31',
+          },
+          {
+            level: 'S++',
+            title: '免费机场与付费机场的真实区别',
+            href: '/compare/free-vs-paid/',
+            desc: '从条件门槛、有效单价、流量上限与证据层级对比免费与付费方案。',
+            date: '2026-12-31',
+          },
+          {
+            level: 'S++',
+            title: '机场流量成本研究报告',
+            href: '/research/traffic-cost/',
+            desc: '标准化月付、年付、一次性不限时包的名义单价与实际使用单价。',
+            date: '2026-12-31',
+          },
+        ].map((art) => (
+          <article class="ticket-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="badge badge-primary">旗舰专题 {art.level}</span>
+              <span class="meta-text tabular">{art.date}</span>
+            </div>
+            <h3><a href={art.href} style="color:var(--color-ink);text-decoration:none;">{art.title}</a></h3>
+            <p class="meta-text">{art.desc}</p>
+            <a href={art.href} style="font-weight:700;">开始阅读 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块 13｜常见问题 -->
+  <section class="section section-divider">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Module 13 · 常见问题与直接答案</div>
+          <h2>关于免费额度、年付折算与不限时流量的 7 个关键问题</h2>
+        </div>
+        <a href="/faq/" class="btn btn-secondary btn-sm">查看全部 FAQ →</a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        {homeFaqs.map((item, idx) => (
+          <details class="ticket-card" style="padding:18px 22px;" open={idx === 0}>
+            <summary style="font-weight:800;font-size:1.05rem;cursor:pointer;color:var(--color-ink);">
+              {item.q}
+            </summary>
+            <p style="margin:12px 0 0;color:var(--color-secondary);">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

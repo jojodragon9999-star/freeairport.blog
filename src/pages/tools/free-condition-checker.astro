@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="免费条件检查器｜7维度识别长期免费、限时试用与付费试用 - 免费机场"
+  description="通过是否收费、是否绑定付款方式、是否限时、是否有额度、是否自动续费等 7 项条件，判断某项免费服务或资源的真实分类与风险。"
+  canonicalPath="/tools/free-condition-checker/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">免费条件检查器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 06 · 免费属性判定</div>
+    <h1>免费条件检查器</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      面对宣称“免费”的机场、VPN、AI 工具或软件，勾选以下 7 项事实条件，立刻输出标准化分类与风险提示。
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="ticket-card" id="fc-form">
+        {[
+          { id: 'fc-paid', label: '是否需要支付任何费用（含 0.01 元 / 1 元体验费）', checked: false },
+          { id: 'fc-paymethod', label: '是否要求绑定银行卡 / 支付宝免密 / 付款方式', checked: false },
+          { id: 'fc-timelimit', label: '是否限定体验时长（如 24 小时、3 天、7 天）', checked: true },
+          { id: 'fc-quota', label: '是否存在明确流量或调用次数上限', checked: true },
+          { id: 'fc-renew', label: '到期后是否默认自动续费扣款', checked: false },
+          { id: 'fc-elig', label: '是否要求特定资格（如学生邮箱、邀请拉新、特定地区）', checked: false },
+          { id: 'fc-source', label: '是否存在可核查的官方条款与公开来源页面', checked: true },
+        ].map((item) => (
+          <label style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--color-border);cursor:pointer;">
+            <input type="checkbox" id={item.id} checked={item.checked} style="margin-top:4px;" />
+            <span>{item.label}</span>
+          </label>
+        ))}
+        <div style="margin-top:14px;">
+          <button type="button" id="fc-reset" class="btn btn-secondary btn-sm">重置选项</button>
+        </div>
+      </form>
+
+      <div class="observatory-panel" style="margin:0;">
+        <div class="observatory-header">
+          <h2 class="observatory-title">免费条件判定结果</h2>
+        </div>
+        <div class="observatory-body" aria-live="polite">
+          <div class="meta-text" style="color:var(--chart-muted);">标准化归类</div>
+          <div id="fc-class" class="num-highlight" style="font-size:2rem;color:var(--chart-accent);margin:6px 0 14px;">限时试用</div>
+          <div style="margin-bottom:12px;">
+            <strong style="color:#fff;">判断依据：</strong>
+            <ul id="fc-reasons" style="margin:6px 0 0;padding-left:18px;color:#CBD5E1;"></ul>
+          </div>
+          <div>
+            <strong style="color:var(--chart-amber);">风险提示：</strong>
+            <ul id="fc-risks" style="margin:6px 0 0;padding-left:18px;color:#FDE68A;"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { classifyFreeCondition } from '@lib/calculators/index';
+    const ids = ['fc-paid', 'fc-paymethod', 'fc-timelimit', 'fc-quota', 'fc-renew', 'fc-elig', 'fc-source'];
+    const getChecked = (id: string) => (document.getElementById(id) as HTMLInputElement)?.checked ?? false;
+
+    function run() {
+      const res = classifyFreeCondition({
+        isPaid: getChecked('fc-paid'),
+        requiresPaymentMethod: getChecked('fc-paymethod'),
+        isTimeLimited: getChecked('fc-timelimit'),
+        hasQuotaLimit: getChecked('fc-quota'),
+        autoRenews: getChecked('fc-renew'),
+        requiresEligibility: getChecked('fc-elig'),
+        hasClearSource: getChecked('fc-source'),
+      });
+      document.getElementById('fc-class')!.textContent = res.classification;
+      document.getElementById('fc-reasons')!.innerHTML = res.reasons.map((r) => `<li>${r}</li>`).join('');
+      document.getElementById('fc-risks')!.innerHTML =
+        res.riskFlags.length > 0
+          ? res.riskFlags.map((r) => `<li>${r}</li>`).join('')
+          : '<li>当前未勾选高风险扣费或无来源项，仍建议保留条款截图。</li>';
+    }
+
+    ids.forEach((id) => document.getElementById(id)?.addEventListener('change', run));
+    document.getElementById('fc-reset')?.addEventListener('click', () => {
+      (document.getElementById('fc-paid') as HTMLInputElement).checked = false;
+      (document.getElementById('fc-paymethod') as HTMLInputElement).checked = false;
+      (document.getElementById('fc-timelimit') as HTMLInputElement).checked = true;
+      (document.getElementById('fc-quota') as HTMLInputElement).checked = true;
+      (document.getElementById('fc-renew') as HTMLInputElement).checked = false;
+      (document.getElementById('fc-elig') as HTMLInputElement).checked = false;
+      (document.getElementById('fc-source') as HTMLInputElement).checked = true;
+      run();
+    });
+    run();
+  </script>
+</BaseLayout>

@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import clientsData from '@data/compatibility/clients.json';
+
+const OS_META: Record<string, { label: string; intro: string }> = {
+  windows: {
+    label: 'Windows',
+    intro: 'Windows 10/11 环境下主流开源代理客户端兼容性、TUN 虚拟网卡权限与安全下载核对清单。',
+  },
+  macos: {
+    label: 'macOS',
+    intro: 'macOS（Apple Silicon M 系列与 Intel 架构）客户端安装包架构区分与系统代理设置注意事项。',
+  },
+  android: {
+    label: 'Android',
+    intro: 'Android 手机端开源 APK 获取渠道、ABI 架构（arm64-v8a）选择与后台保活说明。',
+  },
+  ios: {
+    label: 'iOS / iPadOS',
+    intro: 'iOS 生态客户端多为 App Store 付费买断或特定区服上架，重点防范共享 Apple ID 锁机风险。',
+  },
+  linux: {
+    label: 'Linux',
+    intro: 'Ubuntu、Debian、Arch 等 Linux 发行版的图形界面与 sing-box 命令行内核使用说明。',
+  },
+};
+
+export function getStaticPaths() {
+  const osList = ['windows', 'macos', 'android', 'ios', 'linux'];
+  return [
+    ...osList.map((os) => ({
+      params: { slug: os },
+      props: { mode: 'os' as const, os },
+    })),
+    ...clientsData.map((client) => ({
+      params: { slug: client.slug },
+      props: { mode: 'client' as const, client },
+    })),
+  ];
+}
+
+const { mode, os, client } = Astro.props;
+const osInfo = os ? OS_META[os] : null;
+const osClients = os ? clientsData.filter((c) => c.platforms.includes(os)) : [];
+---
+
+{mode === 'os' && osInfo && (
+  <BaseLayout
+    title={`${osInfo.label} 代理客户端指南｜兼容性与官方下载入口 - 免费机场`}
+    description={osInfo.intro}
+    canonicalPath={`/clients/${os}/`}
+  >
+    <div class="container section-tight">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/clients/">客户端知识中心</a><span>/</span><span aria-current="page">{osInfo.label}</span>
+      </nav>
+      <div class="eyebrow">{osInfo.label} Platform Guide</div>
+      <h1>{osInfo.label} 代理客户端选择与兼容性</h1>
+      <p class="section-lead" style="margin-bottom:24px;">{osInfo.intro}</p>
+
+      <div class="grid-2">
+        {osClients.map((c) => (
+          <article class="ticket-card ticket-card-perforated">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h2 style="margin:0;font-size:1.25rem;">
+                <a href={`/clients/${c.slug}/`} style="color:var(--color-ink);text-decoration:none;">{c.name}</a>
+              </h2>
+              <span class={`badge ${c.license.includes('开源') ? 'badge-success' : 'badge-warning'}`}>{c.priceModel}</span>
+            </div>
+            <p class="meta-text"><strong>应用类型：</strong>{c.appType}</p>
+            <p class="meta-text"><strong>系统要求：</strong>{c.osRequirements}</p>
+            <p class="meta-text"><strong>支持协议：</strong>{c.protocols.join('、')}</p>
+            <p class="meta-text">{c.notes}</p>
+            <div class="ticket-stub">
+              <a href={`/clients/${c.slug}/`} style="font-weight:700;">查看详情 →</a>
+              <a href={c.officialUrl} target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </BaseLayout>
+)}
+
+{mode === 'client' && client && (
+  <BaseLayout
+    title={`${client.name} 客户端档案｜系统兼容、协议支持与官方入口 - 免费机场`}
+    description={`${client.name} 完整兼容性资料：${client.appType}，支持 ${client.platforms.join('/')}，许可证 ${client.license}。`}
+    canonicalPath={`/clients/${client.slug}/`}
+  >
+    <div class="container section-tight">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/clients/">客户端知识中心</a><span>/</span><span aria-current="page">{client.name}</span>
+      </nav>
+      <div class="eyebrow">Client Entity Profile · {client.clientId}</div>
+      <h1>{client.name}</h1>
+      <p class="section-lead" style="margin-bottom:24px;">{client.appType} · 许可证：{client.license}</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><th style="width:200px;">支持平台</th><td>{client.platforms.join(' / ')}</td></tr>
+            <tr><th>系统与架构要求</th><td>{client.osRequirements}</td></tr>
+            <tr><th>收费模式</th><td>{client.priceModel}</td></tr>
+            <tr><th>维护状态</th><td>{client.maintenanceStatus}</td></tr>
+            <tr><th>支持协议</th><td>{client.protocols.join('、')}</td></tr>
+            <tr><th>核验方式与日期</th><td>{client.verificationMethod}（{client.lastReviewedAt}）</td></tr>
+            <tr><th>安全与使用提示</th><td>{client.notes}</td></tr>
+            <tr>
+              <th>官方入口</th>
+              <td><a href={client.officialUrl} target="_blank" rel="noopener noreferrer">{client.officialUrl} ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </BaseLayout>
+)}

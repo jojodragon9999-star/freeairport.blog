@@ -1,0 +1,81 @@
+{
+  "methodologyVersion": "1.0.0",
+  "updatedAt": "2026-12-31",
+  "studies": [
+    {
+      "studyId": "RES-01",
+      "slug": "free-conditions",
+      "title": "研究01：免费权益条件观察",
+      "question": "常见“免费”网络服务、软件与AI工具在付款要求、重置周期与商用边界上究竟存在哪些隐藏条件？",
+      "sampleScope": "本站免费权益数据库已收录的12条公开核验条目 + 0条已核验长期免费机场记录",
+      "inclusionCriteria": "具备明确官方条款或开源许可证、可核查付款与重置规则的实体",
+      "exclusionCriteria": "来源不明的共享账号、未经授权的破解资源、无条款说明的匿名免费节点",
+      "formula": "按12类免费属性标签（长期免费、周期免费、限时试用、资格优惠、付费试用、开源等）结构化分类统计",
+      "limitations": "当前授权资料中暂无经核验的长期免费机场样本，结论仅反映当前已收录样本。",
+      "reproducibleSteps": "核对 src/data/resources/free-rights.json 中每条记录的 paymentRequired、freeType 与 commercialUse 字段并统计分布。"
+    },
+    {
+      "studyId": "RES-02",
+      "slug": "traffic-cost",
+      "title": "研究02：订阅真实成本与有效流量单价",
+      "question": "同样标称低价的年付、月付与一次性不限时套餐，在真实用量不足名义额度时，单位流量成本相差多少？",
+      "sampleScope": "可信云6档已提供资料套餐（资料声明口径，非全行业均值）",
+      "inclusionCriteria": "同时具备明确实际支付金额、计费周期与流量额度的套餐记录",
+      "exclusionCriteria": "33家缺失套餐原文的品牌（不纳入估算，防止伪造样本）",
+      "formula": "月均成本 = 实际支付 / 覆盖月份；名义单价 = 月均成本 / 每月额度；实际单价 = 周期总费 / 实际消耗流量",
+      "limitations": "当前仅可信云具备完整6档套餐价格，后续导入更多品牌后将自动扩展样本量。",
+      "reproducibleSteps": "使用 src/lib/calculators/index.ts 中 calculateRealCost() 对 src/data/plans/plans.json 逐项计算。"
+    },
+    {
+      "studyId": "RES-03",
+      "slug": "annual-cost",
+      "title": "研究03：年付折算与资金占用差异",
+      "question": "“96元/年折合每月8元”与“月付25元”相比，除了表面月均价，用户还承担哪些资金占用与提前停用风险？",
+      "sampleScope": "可信云年费小礼包（96元/年，60GB/月）与基础版（25元/月，150GB/月）情景对照",
+      "inclusionCriteria": "存在明确一次付款额与覆盖周期的方案",
+      "exclusionCriteria": "不等价额度方案不得宣传为直接折扣百分比",
+      "formula": "若使用k个月后提前停用，年付有效月成本 = 96 / k；当k=3时为32元/月，高于月付25元/月",
+      "limitations": "二者每月流量额度不同（60GB vs 150GB），必须并行比较流量上限而非仅看价格。",
+      "reproducibleSteps": "运行 compareAnnualVsMonthly() 函数并代入不同提前停用月份 k=1..12。"
+    },
+    {
+      "studyId": "RES-04",
+      "slug": "quota-reset",
+      "title": "研究04：流量重置周期与额度浪费机制",
+      "question": "自然月重置、每30天滚动重置与一次性总流量包在实际消费中有何区别？",
+      "sampleScope": "基于周期规则与情景参数模型（明确标记为情景演算，非实测用户日志）",
+      "inclusionCriteria": "明确标注刷新规则的套餐与标准日历模型",
+      "exclusionCriteria": "未披露重置规则的模糊套餐",
+      "formula": "完整可用天数 = min(floor(剩余额度 / 日均流量), 剩余有效期天数)",
+      "limitations": "情景演算依赖用户自定义日均流量与倍率，实际消耗受视频分辨率、云同步与节点倍率影响。",
+      "reproducibleSteps": "使用 calculateQuotaDays() 与 calculateMonthlyUsage() 复现。"
+    },
+    {
+      "studyId": "RES-05",
+      "slug": "price-history",
+      "title": "研究05：价格变化与免费条件变更档案",
+      "question": "如何长期、可追溯地记录套餐涨价、缩水或免费条件取消？",
+      "sampleScope": "基准日 2026-12-31 建档，当前历史变更记录为 0 条",
+      "inclusionCriteria": "具备原价格、新价格、旧额度、新额度、生效日期、来源与核验日期的变更条目",
+      "exclusionCriteria": "无来源传闻与凭空生成的历史曲线",
+      "formula": "仅当历史变更条目 >= 2 个时间点时渲染趋势图；数据不足时自动隐藏趋势图",
+      "limitations": "本站于 2026-12-31 建立基线，尚未积累跨期价格变动样本，因此不展示虚假历史曲线。",
+      "reproducibleSteps": "检查 priceHistory 数组长度，仅在存在多期核验记录后开启图表渲染。"
+    },
+    {
+      "studyId": "RES-06",
+      "slug": "methodology",
+      "title": "研究06-08：客户端兼容性、信息透明度与网络性能研究框架",
+      "question": "如何用客观字段完整度衡量品牌信息透明度，以及无实测环境时如何规范网络性能研究？",
+      "sampleScope": "全部34家收录品牌的信息透明度得分（基于8个公开披露字段）",
+      "inclusionCriteria": "价格、周期、流量、刷新规则、设备/限制、来源、更新时间、冲突披露8项字段",
+      "exclusionCriteria": "透明度得分仅衡量资料披露完整度，严格与服务速度、稳定性、推荐排名分离",
+      "formula": "透明度完整度 = 已披露有效字段数 / 8 × 100%",
+      "limitations": "当前无授权测速环境，因此不展示任何模拟测速曲线、延迟分布或虚假在线率。",
+      "reproducibleSteps": "运行 calculateTransparencyScore(brand) 计算34家品牌披露率。"
+    }
+  ],
+  "priceHistory": [],
+  "freeConditionChanges": [],
+  "networkMeasurements": []
+}

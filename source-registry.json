@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-31",
+  "sources": [
+    {
+      "sourceId": "SRC-001",
+      "name": "FREEAIRPORT.BLOG 独立旗舰知识门户工程建设总指令 V1.0",
+      "type": "project_brief",
+      "status": "available",
+      "reliability": "authoritative_for_site_config",
+      "date": "2026-12-31",
+      "notes": "项目身份、域名、视觉体系、34家品牌展示顺序与推广链接映射的最高优先级来源。"
+    },
+    {
+      "sourceId": "SRC-002",
+      "name": "主推可信云品牌信息（指令第09节）",
+      "type": "brand_claim",
+      "status": "available",
+      "reliability": "provided_brand_brief",
+      "date": "2026-12-31",
+      "notes": "包含可信云6个套餐、运营年份2024、支付方式、节点分布与线路声明，属于资料声明而非本站独立实测。"
+    },
+    {
+      "sourceId": "SRC-003",
+      "name": "推广机场品牌清单 SEOGEOAEO 全品牌增强版 V2.2",
+      "type": "brand_catalog",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "工作区未附带该文件；02-34号品牌仅具备指令第08节中的名称与推广链接。"
+    },
+    {
+      "sourceId": "SRC-004",
+      "name": "通用全站内容矩阵生产系统 V3.1",
+      "type": "editorial_framework",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "依据总指令第11-14节要求独立构建内容深度体系与矩阵。"
+    },
+    {
+      "sourceId": "SRC-005",
+      "name": "通用机场品牌视觉图表与网络数据可视化规范 V2.0",
+      "type": "design_spec",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "依据总指令第18节要求落实Dark Network Observatory专业图表规范。"
+    },
+    {
+      "sourceId": "SRC-006",
+      "name": "通用机场代理客户端大全与 SEO GEO AEO 知识库 V2.0",
+      "type": "knowledge_base",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "工作区未提供原文件，已独立整理主流开源及常见客户端公开文档事实。"
+    },
+    {
+      "sourceId": "SRC-007",
+      "name": "通用 AI 工具大全与 SEO GEO AEO 知识库 V1.0",
+      "type": "knowledge_base",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "工作区未提供原文件，已独立建立AI工具免费权益分类框架。"
+    },
+    {
+      "sourceId": "SRC-008",
+      "name": "通用 AI 短剧与 AI 漫剧制作大全知识库 V1.0",
+      "type": "knowledge_base",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "工作区未提供原文件，已独立建立合规制作流程与版权核查知识框架。"
+    },
+    {
+      "sourceId": "SRC-009",
+      "name": "通用免费资源分享大全知识库 V1.0",
+      "type": "knowledge_base",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "原指令提及48份档案/8类分类，因本地无源文件，已如实记录待导入。"
+    },
+    {
+      "sourceId": "SRC-010",
+      "name": "通用软件工具与实用教程大全知识库 V1.0",
+      "type": "knowledge_base",
+      "status": "missing_local_file",
+      "reliability": "pending",
+      "date": null,
+      "notes": "工作区未提供原文件，已按11类用户任务建立独立软件映射与代表性免费开源条目。"
+    },
+    {
+      "sourceId": "SRC-CALC",
+      "name": "FreeAirport 数学与标准化成本计算模型 V1.0",
+      "type": "calculated",
+      "status": "available",
+      "reliability": "deterministic_formula",
+      "date": "2026-12-31",
+      "notes": "基于公开算术公式计算的月均折算成本、单位流量成本与预计可用天数。"
+    }
+  ]
+}

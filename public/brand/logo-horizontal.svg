@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <rect x="2" y="6" width="44" height="44" rx="10" fill="#121C30"/>
+  <path d="M10 29L39 14L29 41L22 31L10 29Z" fill="#FF500C"/>
+  <path d="M39 14L22 31L29 41L39 14Z" fill="#DB3D00"/>
+  <path d="M22 31L18.5 38L25 34L22 31Z" fill="#FFFDF9"/>
+  <text x="58" y="29" fill="#10192B" font-family="system-ui, sans-serif" font-size="22" font-weight="800">免费机场</text>
+  <text x="58" y="47" fill="#586375" font-family="monospace" font-size="12" font-weight="600">FreeAirport · freeairport.blog</text>
+</svg>

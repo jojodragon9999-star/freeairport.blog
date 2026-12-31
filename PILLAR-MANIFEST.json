@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-31",
+  "pillars": [
+    {
+      "canonicalUrl": "/ai-tools/",
+      "title": "免费 AI 工具额度、模型权益与使用成本指南",
+      "contentLevel": "S+",
+      "targetCjkChars": 10000,
+      "actualCjkChars": 540,
+      "remainingCharsToTarget": 9460,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/budget-airport/",
+      "title": "低预算用户如何比较订阅方案",
+      "contentLevel": "S+",
+      "targetCjkChars": 10000,
+      "actualCjkChars": 602,
+      "remainingCharsToTarget": 9398,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/compare/free-vs-paid/",
+      "title": "免费机场与付费机场的真实区别：使用条件、成本、流量、稳定性证据与决策",
+      "contentLevel": "S++",
+      "targetCjkChars": 12000,
+      "actualCjkChars": 1654,
+      "remainingCharsToTarget": 10346,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-airport/safety/",
+      "title": "免费服务风险与消费判断完整指南",
+      "contentLevel": "S++",
+      "targetCjkChars": 12000,
+      "actualCjkChars": 1049,
+      "remainingCharsToTarget": 10951,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-airport/trial/",
+      "title": "不同试用条件及到期处理完整指南",
+      "contentLevel": "S+",
+      "targetCjkChars": 10000,
+      "actualCjkChars": 489,
+      "remainingCharsToTarget": 9511,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-airport/",
+      "title": "免费机场完整选择指南：长期免费、限时试用、额度、限制与替代方案",
+      "contentLevel": "S++",
+      "targetCjkChars": 15000,
+      "actualCjkChars": 3427,
+      "remainingCharsToTarget": 11573,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/free-resources/",
+      "title": "免费资源、使用许可与实际限制综合指南",
+      "contentLevel": "S+",
+      "targetCjkChars": 10000,
+      "actualCjkChars": 455,
+      "remainingCharsToTarget": 9545,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/research/quota-reset/",
+      "title": "流量重置、自然月、30天周期与额度管理",
+      "contentLevel": "S+",
+      "targetCjkChars": 10000,
+      "actualCjkChars": 389,
+      "remainingCharsToTarget": 9611,
+      "status": "published_pending_10k_expansion"
+    },
+    {
+      "canonicalUrl": "/research/traffic-cost/",
+      "title": "机场流量成本研究：月付、年付、一次性流量及实际使用成本",
+      "contentLevel": "S++",
+      "targetCjkChars": 12000,
+      "actualCjkChars": 1235,
+      "remainingCharsToTarget": 10765,
+      "status": "published_pending_10k_expansion"
+    }
+  ]
+}

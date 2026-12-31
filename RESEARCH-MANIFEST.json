@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-31",
+  "methodologyVersion": "1.0.0",
+  "totalStudies": 6,
+  "priceHistoryEntries": 0,
+  "networkMeasurementSamples": 0,
+  "studies": [
+    {
+      "studyId": "RES-01",
+      "slug": "free-conditions",
+      "title": "研究01：免费权益条件观察",
+      "sampleScope": "本站免费权益数据库已收录的12条公开核验条目 + 0条已核验长期免费机场记录"
+    },
+    {
+      "studyId": "RES-02",
+      "slug": "traffic-cost",
+      "title": "研究02：订阅真实成本与有效流量单价",
+      "sampleScope": "可信云6档已提供资料套餐（资料声明口径，非全行业均值）"
+    },
+    {
+      "studyId": "RES-03",
+      "slug": "annual-cost",
+      "title": "研究03：年付折算与资金占用差异",
+      "sampleScope": "可信云年费小礼包（96元/年，60GB/月）与基础版（25元/月，150GB/月）情景对照"
+    },
+    {
+      "studyId": "RES-04",
+      "slug": "quota-reset",
+      "title": "研究04：流量重置周期与额度浪费机制",
+      "sampleScope": "基于周期规则与情景参数模型（明确标记为情景演算，非实测用户日志）"
+    },
+    {
+      "studyId": "RES-05",
+      "slug": "price-history",
+      "title": "研究05：价格变化与免费条件变更档案",
+      "sampleScope": "基准日 2026-12-31 建档，当前历史变更记录为 0 条"
+    },
+    {
+      "studyId": "RES-06",
+      "slug": "methodology",
+      "title": "研究06-08：客户端兼容性、信息透明度与网络性能研究框架",
+      "sampleScope": "全部34家收录品牌的信息透明度得分（基于8个公开披露字段）"
+    }
+  ]
+}

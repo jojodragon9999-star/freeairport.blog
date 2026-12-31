@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="年付与月付比较器｜资金占用、提前停用与等价流量核对 - 免费机场"
+  description="客观比较年付套餐与月付套餐的折合月均、提前停用风险与回本月份，拒绝用不等价套餐制造虚假折扣。"
+  canonicalPath="/tools/annual-vs-monthly/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><a href="/tools/">实用工具</a><span>/</span><span aria-current="page">年付与月付比较器</span>
+    </nav>
+
+    <div class="eyebrow">Tool 04 · 付款周期对比</div>
+    <h1>年付与月付比较器</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      同等流量条件下才计算直接节省金额；额度不同的套餐明确提示服务条件差异，避免陷入虚假折扣误区。
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <form class="ticket-card" novalidate>
+        <div class="grid-2" style="gap:14px;margin-bottom:14px;">
+          <div class="field-group">
+            <label class="field-label" for="am-ap">年付实付总额（元）</label>
+            <input id="am-ap" type="number" min="1" value="96" class="field-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="am-aq">年付每月流量（GB）</label>
+            <input id="am-aq" type="number" min="1" value="60" class="field-input" />
+          </div>
+        </div>
+        <div class="grid-2" style="gap:14px;margin-bottom:14px;">
+          <div class="field-group">
+            <label class="field-label" for="am-mp">月付每月价格（元）</label>
+            <input id="am-mp" type="number" min="1" value="25" class="field-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="am-mq">月付每月流量（GB）</label>
+            <input id="am-mq" type="number" min="1" value="150" class="field-input" />
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:16px;">
+          <label class="field-label" for="am-stop">假设提前停用月份（1–12 个月）</label>
+          <input id="am-stop" type="number" min="1" max="12" value="3" class="field-input" />
+        </div>
+        <div id="am-err" class="field-error" role="alert"></div>
+      </form>
+
+      <div class="observatory-panel" style="margin:0;">
+        <div class="observatory-header"><h2 class="observatory-title">周期对比与风险结果</h2></div>
+        <div class="observatory-body" aria-live="polite">
+          <div class="grid-2" style="gap:14px;margin-bottom:14px;">
+            <div>
+              <div class="meta-text" style="color:var(--chart-muted);">年付满期月均</div>
+              <div id="am-avg" class="num-highlight" style="font-size:1.7rem;color:var(--chart-green);">8.00 元/月</div>
+            </div>
+            <div>
+              <div class="meta-text" style="color:var(--chart-muted);">提前停用有效月成本</div>
+              <div id="am-early" class="num-highlight" style="font-size:1.7rem;color:var(--chart-amber);">32.00 元/月</div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="meta-text" style="color:var(--chart-muted);">等价套餐直接年省：</span>
+            <strong id="am-save" style="color:#fff;">非等价套餐（不计直接折扣）</strong>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="meta-text" style="color:var(--chart-muted);">现金支出回本点：</span>
+            <strong id="am-be" style="color:var(--chart-blue);">约 3.8 个月</strong>
+          </div>
+          <p id="am-note" class="observatory-footnote" style="margin:0;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { compareAnnualVsMonthly } from '@lib/calculators/index';
+    const apEl = document.getElementById('am-ap') as HTMLInputElement;
+    const aqEl = document.getElementById('am-aq') as HTMLInputElement;
+    const mpEl = document.getElementById('am-mp') as HTMLInputElement;
+    const mqEl = document.getElementById('am-mq') as HTMLInputElement;
+    const stopEl = document.getElementById('am-stop') as HTMLInputElement;
+
+    function run() {
+      const res = compareAnnualVsMonthly({
+        annualPriceCny: Number(apEl.value),
+        annualMonthlyQuotaGB: Number(aqEl.value),
+        monthlyPriceCny: Number(mpEl.value),
+        monthlyQuotaGB: Number(mqEl.value),
+        earlyStopMonths: Number(stopEl.value),
+      });
+      const errEl = document.getElementById('am-err')!;
+      if (!res.valid) {
+        errEl.textContent = res.error || '输入无效';
+        return;
+      }
+      errEl.textContent = '';
+      document.getElementById('am-avg')!.textContent = `${res.annualMonthlyAvg.toFixed(2)} 元/月`;
+      document.getElementById('am-early')!.textContent = `${res.earlyStopEffectiveMonthlyCny.toFixed(2)} 元/月`;
+      document.getElementById('am-save')!.textContent =
+        res.directAnnualSavingsCny !== null ? `${res.directAnnualSavingsCny.toFixed(2)} 元/年` : '非等价流量套餐（禁止标注虚假折扣）';
+      document.getElementById('am-be')!.textContent = `使用满 ${res.breakEvenMonths.toFixed(1)} 个月后总现金支出低于连续月付`;
+      document.getElementById('am-note')!.textContent = res.comparisonNote;
+    }
+
+    [apEl, aqEl, mpEl, mqEl, stopEl].forEach((el) => el.addEventListener('input', run));
+    run();
+  </script>
+</BaseLayout>

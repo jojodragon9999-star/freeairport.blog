@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Dark Network Observatory — Research Charts & Data Panels
+   ========================================================================== */
+
+.observatory-panel {
+  background: var(--chart-bg);
+  color: var(--chart-ink);
+  border: 1px solid var(--chart-border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  margin-block: 24px;
+  box-shadow: var(--shadow-navy);
+}
+
+.observatory-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--chart-border);
+}
+
+.observatory-title {
+  color: var(--chart-ink);
+  font-size: 1.2rem;
+  margin: 0 0 4px;
+}
+
+.observatory-meta {
+  font-size: 0.82rem;
+  color: var(--chart-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.observatory-body {
+  background: var(--chart-panel);
+  border: 1px solid var(--chart-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.observatory-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--chart-muted);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.observatory-footnote {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--chart-muted);
+  line-height: 1.6;
+}
+
+.observatory-table-toggle {
+  margin-top: 16px;
+}
+
+.observatory-table-toggle summary {
+  cursor: pointer;
+  color: var(--chart-blue);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.observatory-table-toggle .data-table {
+  margin-top: 12px;
+  background: var(--chart-panel);
+  color: var(--chart-ink);
+}
+
+.observatory-table-toggle .data-table th {
+  background: #1E2D45;
+  color: #fff;
+  border-color: var(--chart-border);
+}
+
+.observatory-table-toggle .data-table td {
+  border-color: var(--chart-border);
+}

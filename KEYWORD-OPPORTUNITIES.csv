@@ -1,0 +1,6 @@
+keyword,cluster,suggestedAction,priority,dataBasis
+"免费机场推荐",free-airport-core,"持续扩写S++至15000+有效汉字",P0,editorial_research_priority
+"免费机场和付费机场区别",compare,"补充更多品牌导入后的真实价格对照",P0,editorial_research_priority
+"可信云优惠码kexin888",brand-kexinyun,"实时核验折扣比例与截止日期",P1,pending_verification
+"暮光加速套餐价格",brand-muguang-jiasu,"导入V2.2品牌清单原文后补全套餐表",P1,missing_source
+"免费AI工具API额度",free-resources-software-ai,"定期核验各厂商免费层速率变动",P1,editorial_research_priority

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+
+const tools = [
+  {
+    num: '01',
+    name: 'FreeAirport 免费额度计算器',
+    href: '/tools/traffic-calculator/',
+    desc: '输入剩余额度 Q、日均流量 D 与可选剩余有效期 E，实时计算连续估计天数与完整可用天数，支持 GB/GiB/TB/TiB 换算。',
+    tag: '本站核心工具',
+  },
+  {
+    num: '02',
+    name: '月度流量预算器',
+    href: '/tools/monthly-usage/',
+    desc: '按每日用量 × 使用天数 × 节点倍率 × (1 + 预留比例) 估算你的真实月度流量需求。',
+    tag: '流量规划',
+  },
+  {
+    num: '03',
+    name: '订阅真实成本计算器',
+    href: '/tools/real-cost/',
+    desc: '标准化月均折算成本、名义单位流量成本与实际单位流量成本，严格区分一次性流量包与周期套餐。',
+    tag: '成本核对',
+  },
+  {
+    num: '04',
+    name: '年付与月付比较器',
+    href: '/tools/annual-vs-monthly/',
+    desc: '对比年付一次付款与月付的资金占用、提前停用后的有效月成本，并识别不等价流量的伪折扣。',
+    tag: '周期对比',
+  },
+  {
+    num: '05',
+    name: '套餐并排比较器',
+    href: '/tools/plan-comparison/',
+    desc: '支持 2 至 4 个已核验套餐并排对照实付金额、月均折算、重置规则、设备条件与单位流量成本。',
+    tag: '多套餐对照',
+  },
+  {
+    num: '06',
+    name: '免费条件检查器',
+    href: '/tools/free-condition-checker/',
+    desc: '勾选 7 项核心条件，自动判断服务属于长期免费、周期免费、限时试用、资格优惠、付费试用还是信息不足。',
+    tag: '风险识别',
+  },
+  {
+    num: '07',
+    name: '客户端兼容性查询',
+    href: '/tools/client-finder/',
+    desc: '按操作系统与协议需求查询已收录开源/官方客户端，直达官方 GitHub 或应用商店页面。',
+    tag: '兼容性查询',
+  },
+  {
+    num: '08',
+    name: '预算方案选择器',
+    href: '/tools/budget-selector/',
+    desc: '按月预算、一次支付上限与流量需求硬性过滤，商业优先级不干预客观排序；0 元预算绝不强塞付费结果。',
+    tag: '客观筛选',
+  },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'FreeAirport 实用工具中心（8项本地计算工具）',
+    url: `${SITE_CONFIG.origin}/tools/`,
+  },
+];
+---
+
+<BaseLayout
+  title="实用工具中心｜8项免费额度与订阅成本本地计算器 - 免费机场"
+  description="免费机场 FreeAirport 全部 8 项实用工具：免费额度计算器、月度流量预算器、真实成本计算器、年付与月付比较器、免费条件检查器与客观预算选择器。"
+  canonicalPath="/tools/"
+  schemas={schemas}
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">实用工具中心</span>
+    </nav>
+
+    <header class="section-header">
+      <div>
+        <div class="eyebrow">8 Browser-Local Calculators</div>
+        <h1>FreeAirport 实用工具中心</h1>
+        <p class="section-lead">
+          全部 8 项工具均在您的浏览器本地实时计算，<strong>绝不上传任何个人输入数据</strong>。所有公式公开可复现，客观结果不受商业展示顺序影响。
+        </p>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      {tools.map((t) => (
+        <article class="ticket-card ticket-card-perforated">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="mono" style="font-weight:800;color:var(--color-primary-text);">TOOL {t.num}</span>
+            <span class="badge badge-primary">{t.tag}</span>
+          </div>
+          <h2 style="font-size:1.3rem;margin-bottom:8px;">
+            <a href={t.href} style="color:var(--color-ink);text-decoration:none;">{t.name}</a>
+          </h2>
+          <p class="meta-text">{t.desc}</p>
+          <div class="ticket-stub">
+            <span class="meta-text" style="font-size:0.8rem;">浏览器本地计算 · 公开公式</span>
+            <a href={t.href} class="btn btn-primary btn-sm">打开工具 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

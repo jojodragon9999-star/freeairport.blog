@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import EditorialIllustration from '@components/brand/EditorialIllustration.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 免费机场 FreeAirport"
+  description="您访问的页面不存在或已迁移，可返回免费机场首页、使用免费额度计算器或查看网站地图。"
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <div class="container section" style="text-align:center;">
+    <div style="display:flex;justify-content:center;margin-bottom:20px;">
+      <EditorialIllustration type="404" size={110} />
+    </div>
+    <h1>航线偏离：未找到该页面（404）</h1>
+    <p class="section-lead" style="margin:0 auto 28px;">
+      您访问的链接可能已调整或输入有误。您可以直接返回首页、使用免费额度计算器，或在网站地图中查找目标专题。
+    </p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/tools/traffic-calculator/" class="btn btn-secondary">免费额度计算器</a>
+      <a href="/brands/" class="btn btn-secondary">34 家品牌数据库</a>
+      <a href="/sitemap/" class="btn btn-secondary">查看网站地图</a>
+    </div>
+  </div>
+</BaseLayout>

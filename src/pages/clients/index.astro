@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import clientsData from '@data/compatibility/clients.json';
+import { SITE_CONFIG } from '@data/site';
+
+const osCards = [
+  { os: 'windows', label: 'Windows', desc: '桌面端开源多内核客户端与 TUN 模式注意事项' },
+  { os: 'macos', label: 'macOS', desc: 'Apple Silicon (M1-M4) 与 Intel 架构兼容性核对' },
+  { os: 'android', label: 'Android', desc: 'GitHub Releases 与 F-Droid 官方 APK 渠道' },
+  { os: 'ios', label: 'iOS / iPadOS', desc: '区分免费开源端与 App Store 付费买断端，防范共享 ID 风险' },
+  { os: 'linux', label: 'Linux', desc: '桌面图形客户端与 sing-box 命令行核心配置' },
+];
+---
+
+<BaseLayout
+  title="代理客户端知识中心｜Windows、macOS、Android、iOS、Linux 兼容性指南 - 免费机场"
+  description="免费机场客户端知识中心：按操作系统梳理主流开源与商业代理客户端的维护状态、开源许可证、支持协议与官方下载入口。"
+  canonicalPath="/clients/"
+>
+  <div class="container section-tight">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><span>/</span><span aria-current="page">客户端知识中心</span>
+    </nav>
+
+    <header class="section-header">
+      <div>
+        <div class="eyebrow">Client Knowledge Hub · S+ 专题</div>
+        <h1>代理客户端选择与跨平台兼容性指南</h1>
+        <p class="section-lead">
+          客户端软件本身不含节点流量，仅负责解析订阅与建立加密连接。本站仅收录具备明确官方仓库或应用商店入口的客户端，<strong>绝不提供来源不明的第三方打包安装包</strong>。
+        </p>
+      </div>
+      <a href="/tools/client-finder/" class="btn btn-primary btn-sm">打开兼容性查询工具 →</a>
+    </header>
+
+    <div class="direct-answer-card">
+      <div class="direct-answer-title">直接答案 · 客户端选择核心原则</div>
+      <p style="margin:0;">
+        桌面端（Windows/macOS/Linux）优先选择开源且持续维护的 <strong>Clash Verge Rev</strong>、<strong>v2rayN</strong> 或 <strong>sing-box</strong>；Android 端优先 <strong>v2rayNG</strong> 或 <strong>FlClash</strong>；iOS 端需注意 <strong>Shadowrocket</strong> 属于一次性买断付费软件且需非大陆区 Apple ID，切勿使用来源不明的共享账号登录 iCloud。
+      </p>
+    </div>
+
+    <h2>一、按操作系统进入专属指南</h2>
+    <div class="grid-3" style="margin-bottom:32px;">
+      {osCards.map((c) => (
+        <a href={`/clients/${c.os}/`} class="ticket-card ticket-card-perforated" style="text-decoration:none;">
+          <h3 style="margin:0 0 8px;">{c.label} 客户端</h3>
+          <p class="meta-text" style="margin:0;">{c.desc}</p>
+        </a>
+      ))}
+    </div>
+
+    <h2>二、已收录客户端总览与兼容性矩阵</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>客户端</th>
+            <th>支持平台</th>
+            <th>开源 / 付费属性</th>
+            <th>支持协议（官方文档）</th>
+            <th>维护状态</th>
+            <th>官方入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {clientsData.map((c) => (
+            <tr>
+              <td><strong><a href={`/clients/${c.slug}/`}>{c.name}</a></strong></td>
+              <td>{c.platforms.join(' / ')}</td>
+              <td>{c.priceModel}（{c.license}）</td>
+              <td>{c.protocols.join('、')}</td>
+              <td>{c.maintenanceStatus}</td>
+              <td><a href={c.officialUrl} target="_blank" rel="noopener noreferrer">官方项目 ↗</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <section class="ticket-card" style="margin-top:28px;">
+      <h2>三、客户端安全下载与合法使用守则</h2>
+      <ul>
+        <li><strong>只从官方 GitHub Releases 或官方应用商店下载</strong>：搜索引擎前排常出现高仿下载站，可能植入木马或劫持剪贴板。</li>
+        <li><strong>警惕“免费共享 Apple ID”陷阱</strong>：在 iOS 设备上登录他人提供的 Apple ID 到系统“设置/iCloud”可能导致远程锁定设备，仅可在 App Store 单独登录且风险自担，更推荐使用本人合规注册的账号。</li>
+        <li><strong>核对订阅协议匹配</strong>：部分新套餐采用 VLESS 或 Hysteria2 协议，老旧未维护客户端可能无法导入或连接失败。</li>
+        <li><strong>数据核验说明</strong>：以上维护状态与许可证均核对于 {SITE_CONFIG.lastReviewedAt}，开源项目可能随时归档或更名，请以官方仓库实时公告为准。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
