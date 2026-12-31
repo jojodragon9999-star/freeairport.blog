@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
    * 公开发布模式开关：
    * private_review_package 表示当前为待审核静态交付包；正式公开上线前需显式切换并核对 robots.txt。
    */
-  publishMode: 'private_review_package' as 'private_review_package' | 'production_public',
+  publishMode: 'production_public' as 'private_review_package' | 'production_public',
 } as const;
 
 export const MAIN_NAV: NavItem[] = [
